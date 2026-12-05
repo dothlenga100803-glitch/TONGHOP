@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Ôn Tập Hán Ngữ 1 (Bài 1 - Bài 10) - 100% Chữ Hán</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .hanzi {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            border-bottom: 3px solid #dc2626;
+            color: #dc2626;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-red-700 to-red-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-red-700 font-bold hanzi text-2xl w-10 h-10 rounded-lg flex items-center justify-center shadow">
+                    汉
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide">ÔN TẬP TỔNG HỢP HÁN NGỮ 1 (BÀI 1 - BÀI 10)</h1>
+                </div>
+            </div>
+            
+            <!-- Filter theo bài -->
+            <div class="flex items-center gap-2 bg-red-900/50 p-1.5 rounded-lg border border-red-600/50">
+                <label for="lessonFilter" class="text-xs font-medium text-red-100 pl-2">Chọn phạm vi:</label>
+                <select id="lessonFilter" onchange="handleFilterChange()" class="bg-white text-slate-800 text-sm font-semibold rounded px-3 py-1 outline-none cursor-pointer">
+                    <option value="all">Tất cả (Bài 1 - Bài 10)</option>
+                    <option value="1">Bài 1: 你好</option>
+                    <option value="2">Bài 2: 汉语不太难</option>
+                    <option value="3">Bài 3: 明天见</option>
+                    <option value="4">Bài 4: 你去哪儿</option>
+                    <option value="5">Bài 5: 这是王老师</option>
+                    <option value="6">Bài 6: 我学习汉语</option>
+                    <option value="7">Bài 7: 你吃什么</option>
+                    <option value="8">Bài 8: 苹果一斤多少钱</option>
+                    <option value="9">Bài 9: 我换人民币</option>
+                    <option value="10">Bài 10: 他住哪儿</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Tabs -->
+        <div class="flex lg:hidden bg-white text-slate-600 border-b border-slate-200 text-sm font-medium">
+            <button onclick="switchMobileTab('grammar')" id="mob-tab-grammar" class="flex-1 py-2.5 text-center tab-active">Ngữ pháp & Bài khóa</button>
+            <button onclick="switchMobileTab('vocab')" id="mob-tab-vocab" class="flex-1 py-2.5 text-center">Từ vựng (100% Hán)</button>
+            <button onclick="switchMobileTab('practice')" id="mob-tab-practice" class="flex-1 py-2.5 text-center">Luyện tập tổng hợp</button>
+        </div>
+    </header>
+
+    <!-- Main 3-Column Layout -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 md:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- CỘT 1: KIẾN THỨC NGỮ PHÁP & BÀI KHÓA (3.5/12 -> 4 cols) -->
+        <section id="col-grammar" class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-[calc(100vh-110px)] overflow-hidden">
+            <div class="p-3.5 bg-amber-50 border-b border-amber-200 flex justify-between items-center">
+                <h2 class="font-bold text-amber-900 flex items-center gap-2">
+                    <span class="hanzi bg-amber-600 text-white px-2 py-0.5 rounded text-sm">语法</span>
+                    Ngữ Pháp & Bài Khóa
+                </h2>
+                <div class="flex gap-1 bg-amber-200/60 p-0.5 rounded-lg text-xs">
+                    <button onclick="toggleLeftSubTab('grammar')" id="btn-sub-grammar" class="px-2.5 py-1 rounded-md bg-white text-amber-900 font-semibold shadow-sm">Ngữ pháp</button>
+                    <button onclick="toggleLeftSubTab('texts')" id="btn-sub-texts" class="px-2.5 py-1 rounded-md text-amber-800 hover:bg-white/50">Bài khóa</button>
+                </div>
+            </div>
+
+            <div id="grammar-content" class="p-4 overflow-y-auto space-y-4 flex-1">
+                <!-- Rendered by JS -->
+            </div>
+            <div id="texts-content" class="p-4 overflow-y-auto space-y-4 flex-1 hidden">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- CỘT 2: TOÀN BỘ TỪ VỰNG & MỞ RỘNG (3.5/12 -> 4 cols) -->
+        <section id="col-vocab" class="hidden lg:flex lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 flex-col h-[calc(100vh-110px)] overflow-hidden">
+            <div class="p-3.5 bg-emerald-50 border-b border-emerald-200 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-emerald-900 flex items-center gap-2">
+                        <span class="hanzi bg-emerald-600 text-white px-2 py-0.5 rounded text-sm">生词</span>
+                        Kho Từ Vựng & Mở Rộng
+                    </h2>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="vocabSearch" onkeyup="renderVocab()" placeholder="Tìm chữ Hán hoặc nghĩa tiếng Việt..." class="w-full text-xs px-3 py-1.5 rounded-lg border border-emerald-300 focus:outline-none focus:border-emerald-600">
+                    <select id="vocabTypeFilter" onchange="renderVocab()" class="text-xs px-2 py-1.5 rounded-lg border border-emerald-300 bg-white outline-none">
+                        <option value="all">Tất cả</option>
+                        <option value="core">Từ giáo trình</option>
+                        <option value="ext">Từ mở rộng</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="vocab-list" class="p-3 overflow-y-auto space-y-2.5 flex-1 bg-slate-50/50">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- CỘT 3: MỤC CÁC DẠNG BÀI TẬP (4 cols) -->
+        <section id="col-practice" class="hidden lg:flex lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 flex-col h-[calc(100vh-110px)] overflow-hidden">
+            <div class="p-3.5 bg-indigo-50 border-b border-indigo-200">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="font-bold text-indigo-900 flex items-center gap-2">
+                        <span class="hanzi bg-indigo-600 text-white px-2 py-0.5 rounded text-sm">练习</span>
+                        Thực Hành Bài Tập
+                    </h2>
+                </div>
+
+                <!-- Chọn dạng bài tập -->
+                <div class="grid grid-cols-3 gap-1 text-xs">
+                    <button onclick="selectExerciseMode('fill')" id="ex-tab-fill" class="py-1.5 px-2 rounded bg-indigo-600 text-white font-semibold text-center transition">1. Điền từ</button>
+                    <button onclick="selectExerciseMode('order')" id="ex-tab-order" class="py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition">2. Sắp xếp câu</button>
+                    <button onclick="selectExerciseMode('judge')" id="ex-tab-judge" class="py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition">3. Đúng / Sai</button>
+                    <button onclick="selectExerciseMode('dialogue')" id="ex-tab-dialogue" class="py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition">4. Hội thoại</button>
+                    <button onclick="selectExerciseMode('reading')" id="ex-tab-reading" class="py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition">5. Đọc đoạn văn</button>
+                    <button onclick="selectExerciseMode('listening')" id="ex-tab-listening" class="py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition">6. Nghe đoạn văn</button>
+                    <button onclick="selectExerciseMode('comprehensive')" id="ex-tab-comprehensive" class="col-span-3 mt-0.5 py-1.5 px-2 rounded bg-amber-500 text-white font-bold text-center hover:bg-amber-600 transition">★ Đề Tổng Hợp Toàn Diện</button>
+                </div>
+            </div>
+
+            <!-- Khu vực làm bài -->
+            <div id="exercise-container" class="p-4 overflow-y-auto space-y-5 flex-1">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Footer Nộp bài -->
+            <div class="p-3 bg-slate-100 border-t border-slate-200 flex justify-between items-center gap-2">
+                <button onclick="resetCurrentExercises()" class="px-3 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                    Làm lại
+                </button>
+                <button onclick="gradeExercises()" class="flex-1 py-2 px-4 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-lg shadow transition">
+                    NỘP BÀI & ĐÁNH GIÁ NĂNG LỰC
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL KẾT QUẢ & ĐÁNH GIÁ MỨC ĐỘ HIỂU BÀI -->
+    <div id="resultModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <div class="p-5 bg-gradient-to-r from-red-700 to-red-800 text-white flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-bold">BÁO CÁO ĐÁNH GIÁ NĂNG LỰC & MỨC ĐỘ HIỂU BÀI</h3>
+                    <p class="text-xs text-red-100">Phân tích dựa trên kết quả làm bài không Pinyin (Bài 1 - Bài 10)</p>
+                </div>
+                <button onclick="closeResultModal()" class="text-white hover:bg-white/20 rounded-lg p-1.5 text-xl leading-none">&times;</button>
+            </div>
+            
+            <div id="resultModalBody" class="p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- Dynamic evaluation content -->
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="closeResultModal()" class="px-5 py-2 bg-slate-800 text-white text-sm font-semibold rounded-lg hover:bg-slate-700">
+                    Xem lại bài làm chi tiết
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // DỮ LIỆU TỔNG HỢP TỪ GIÁO TRÌNH HÁN NGỮ 1 & TOÀN BỘ SLIDE (100% KHÔNG PINYIN)
+        // =========================================================================
+
+        const grammarData = [
+            {
+                lesson: 1,
+                title: "Bài 1: Cấu tạo cụm từ & Phủ định cơ bản",
+                points: [
+                    {
+                        name: "1. Tính từ + Danh từ (Định ngữ miêu tả)",
+                        rule: "Thành tố chỉ đặc điểm đứng trước bổ sung ý nghĩa cho danh từ đứng sau.",
+                        examples: ["好人 (Người tốt)", "大人 (Người lớn)", "白马 (Ngựa trắng)", "大马 (Ngựa to)"]
+                    },
+                    {
+                        name: "2. Phó từ phủ định 不 + Tính từ",
+                        rule: "Đặt 不 trước tính từ để phủ định tính chất, trạng thái.",
+                        examples: ["不大 (Không to)", "不好 (Không tốt/không khỏe)", "不小 (Không nhỏ)", "不大不小 (Không to không nhỏ)"]
+                    }
+                ]
+            },
+            {
+                lesson: 2,
+                title: "Bài 2: Câu hỏi 吗, Phó từ mức độ 很 / 太 & Trật tự sở hữu",
+                points: [
+                    {
+                        name: "1. Câu hỏi nghi vấn với trợ từ 吗",
+                        rule: "Cấu trúc: Câu trần thuật + 吗? (Dùng để hỏi Có... không?).",
+                        examples: ["你好吗？ (Bạn khỏe không?)", "你忙吗？ (Bạn bận không?)", "汉语难吗？ (Tiếng Hán khó không?)"]
+                    },
+                    {
+                        name: "2. Phó từ chỉ mức độ 很 và 太",
+                        rule: "• 很 + Tính từ (Rất... - thường làm giảm tính so sánh)\n• 不太 + Tính từ (Không ... lắm)\n• 太 + Tính từ + 了 (Quá ... rồi!)",
+                        examples: ["我很忙。(Tôi rất bận.)", "汉语不太难。(Tiếng Hán không khó lắm.)", "汉语太难了。(Tiếng Hán khó quá rồi.)"]
+                    },
+                    {
+                        name: "3. Trật tự từ chỉ quan hệ thân thuộc (Phụ + Chính)",
+                        rule: "Khác với tiếng Việt (Chính + Phụ), tiếng Trung đặt người sở hữu lên trước người thân.",
+                        examples: ["我妈妈 (Mẹ tôi)", "你爸爸 (Bố bạn)", "他哥哥 (Anh trai anh ấy)", "她妹妹 (Em gái cô ấy)"]
+                    }
+                ]
+            },
+            {
+                lesson: 3,
+                title: "Bài 3: Câu liên động (来/去) & Cấu trúc S + V + O",
+                points: [
+                    {
+                        name: "1. Câu cơ bản S + V + O",
+                        rule: "Chủ ngữ + Động từ + Tân ngữ.",
+                        examples: ["我学汉语。(Tôi học tiếng Hán.)", "我学越南语。(Tôi học tiếng Việt.)", "我学西班牙语。(Tôi học tiếng Tây Ban Nha.)"]
+                    },
+                    {
+                        name: "2. Câu liên động biểu thị mục đích (去 + Nơi chốn + V + O)",
+                        rule: "Cấu trúc: S + 去 + (Địa điểm) + V2 + O2. Hai động từ có chung chủ ngữ và thứ tự cố định.",
+                        examples: ["我去邮局寄信。(Tôi đi bưu điện gửi thư.)", "我去银行取钱。(Tôi đi ngân hàng rút tiền.)", "我去学校学汉语。(Tôi đến trường học tiếng Hán.)"]
+                    },
+                    {
+                        name: "3. Quy tắc gọi tên ngôn ngữ",
+                        rule: "Tên quốc gia (rút gọn) + 语 = Tên ngôn ngữ.",
+                        examples: ["汉语 / 中文", "越南语", "英语", "法语", "德语", "俄语", "日语", "韩语 / 韩国语", "阿拉伯语", "西班牙语"]
+                    }
+                ]
+            },
+            {
+                lesson: 4,
+                title: "Bài 4: Câu hỏi chính phản, Đại từ nơi chốn & Cách nói Thứ",
+                points: [
+                    {
+                        name: "1. Câu hỏi chính phản (V/Adj + 不 + V/Adj)",
+                        rule: "Dùng hình thức khẳng định ghép phủ định để hỏi. Tuyệt đối KHÔNG dùng kèm 吗.",
+                        examples: ["你去不去天安门？(Bạn có đi Thiên An Môn không?)", "你回不回学校？(Bạn có về trường không?)", "汉语难不难？(Tiếng Hán có khó không?)"]
+                    },
+                    {
+                        name: "2. Đại từ nghi vấn và chỉ định nơi chốn",
+                        rule: "• 哪儿 / 哪里 (Ở đâu)\n• 这儿 / 这里 (Ở đây)\n• 那儿 / 那里 (Ở đó/chỗ kia)",
+                        examples: ["你去哪儿？(Bạn đi đâu?)", "我去那儿。(Tôi đi chỗ kia.)", "这是银行。(Đây là ngân hàng.)"]
+                    },
+                    {
+                        name: "3. Các thứ trong tuần (星期 + Số)",
+                        rule: "Thứ 2 đến Thứ 7 dùng số 1 đến 6 (giảm 1 đơn vị so với tiếng Việt). Chủ nhật dùng 星期天 hoặc 星期日. Hỏi thứ dùng 星期几.",
+                        examples: ["今天星期几？(Hôm nay thứ mấy?)", "星期一 (Thứ 2) ... 星期六 (Thứ 7)", "星期天 / 星期日 (Chủ nhật)"]
+                    }
+                ]
+            },
+            {
+                lesson: 5,
+                title: "Bài 5: Câu chữ 是, Câu cầu khiến 请 & Trợ từ kết cấu 的",
+                points: [
+                    {
+                        name: "1. Câu định danh với 是",
+                        rule: "Khẳng định: A + 是 + B | Phủ định: A + 不是 + B.",
+                        examples: ["这是王老师。(Đây là thầy Vương.)", "这是我爸爸。(Đây là bố tôi.)", "她不是学生，她是老师。(Cô ấy không phải học sinh, cô ấy là giáo viên.)"]
+                    },
+                    {
+                        name: "2. Câu mời lịch sự với 请",
+                        rule: "请 + Động từ hoặc 请 + Người + Động từ.",
+                        examples: ["请进！(Mời vào!)", "请坐！(Mời ngồi!)", "请喝茶！(Mời uống trà!)", "我请你吃饭。(Tôi mời bạn ăn cơm.)"]
+                    },
+                    {
+                        name: "3. Trợ từ kết cấu 的 (Sở hữu & Bổ nghĩa)",
+                        rule: "• Định ngữ + 的 + Trung tâm ngữ.\n• Quan hệ thân thuộc gần gũi có thể lược 的 (我妈妈).\n• Danh từ chỉ phân loại/lĩnh vực không cần 的 (中文老师, 越南学生).\n• Tính từ đơn âm tiết thường không cần 的 (好人, 大学生); Tính từ song âm tiết/có phó từ thường cần 的 (很好的老师, 可爱的孩子).",
+                        examples: ["我的朋友 (Bạn của tôi)", "老师的学生 (Học sinh của thầy)", "很好的语言 (Ngôn ngữ rất hay)"]
+                    }
+                ]
+            },
+            {
+                lesson: 6,
+                title: "Bài 6: Đại từ nghi vấn (什么, 谁, 哪) & Phó từ 也 / 都",
+                points: [
+                    {
+                        name: "1. Đại từ nghi vấn 什么, 谁, 哪",
+                        rule: "• 什么 (+ Danh từ): Cái gì, gì\n• 谁 / 谁的: Ai / Của ai\n• 哪 + Lượng từ / 国: Nào / Nước nào\n*Lưu ý: Đã dùng đại từ nghi vấn thì KHÔNG dùng 吗 ở cuối câu.",
+                        examples: ["你叫什么名字？(Bạn tên là gì?)", "你是哪国人？(Bạn là người nước nào?)", "这是谁的书？(Đây là sách của ai?)", "那是什么杂志？(Kia là tạp chí gì?)"]
+                    },
+                    {
+                        name: "2. Phó từ 也 (cũng) và 都 (đều)",
+                        rule: "Luôn đứng TRƯỚC động từ hoặc tính từ. Khi cùng xuất hiện: 也 đứng trước 都 (也 + 都 + V/Adj).",
+                        examples: ["我也是学生。(Tôi cũng là học sinh.)", "认识你我也很高兴。(Quen bạn tôi cũng rất vui.)", "我们都是留学生。(Chúng tôi đều là lưu học sinh.)", "他们也都学汉语。(Họ cũng đều học tiếng Hán.)"]
+                    }
+                ]
+            },
+            {
+                lesson: 7,
+                title: "Bài 7: Lượng từ, Trật tự thời gian & Các loại đồ ăn thức uống",
+                points: [
+                    {
+                        name: "1. Cấu trúc Số từ + Lượng từ + Danh từ",
+                        rule: "Tiếng Trung bắt buộc có lượng từ giữa số từ/đại từ chỉ định (这/那) và danh từ.",
+                        examples: ["一个馒头 (1 cái màn thầu)", "一碗鸡蛋汤 (1 bát canh trứng gà)", "一杯啤酒 (1 cốc bia)", "这些饺子 (Những cái sủi cảo này)"]
+                    },
+                    {
+                        name: "2. Trật tự từ chỉ thời gian trong câu",
+                        rule: "Sắp xếp từ LỚN đến NHỎ (Năm → Tháng → Ngày → Buổi → Giờ). Đứng đầu câu hoặc ngay sau Chủ ngữ.",
+                        examples: ["今天中午我去食堂吃饭。(Trưa nay tôi đi nhà ăn ăn cơm.)", "明天上午我学习汉语。(Sáng mai tôi học tiếng Hán.)", "昨天早上我喝咖啡。(Sáng qua tôi uống cà phê.)"]
+                    }
+                ]
+            },
+            {
+                lesson: 8,
+                title: "Bài 8: Hỏi giá cả, Cách dùng 两 vs 二, 一点儿 & 怎么 + V",
+                points: [
+                    {
+                        name: "1. Hỏi giá tiền và số lượng với 多少 & 怎么卖",
+                        rule: "• Danh từ + Đơn vị + 多少钱？\n• Danh từ + 怎么卖？(Bán thế nào?)\n• Đơn vị tiền tệ: 块 (元) > 角 (毛) > 分.",
+                        examples: ["苹果一斤多少钱？(Táo nửa cân bao nhiêu tiền?)", "橘子怎么卖？(Quýt bán thế nào?)", "一共二十一块三。(Tổng cộng 21 tệ 3 hào.)"]
+                    },
+                    {
+                        name: "2. Phân biệt 两 và 二",
+                        rule: "Đứng trước lượng từ luôn dùng 两 (两斤, 两个人, 两碗). Đọc số đếm, số thứ tự, số phòng dùng 二 (二十二, 二零五).",
+                        examples: ["两斤苹果 (2 cân táo)", "两碗米饭 (2 bát cơm)", "二十二块钱 (22 tệ)"]
+                    },
+                    {
+                        name: "3. Cách dùng 一点儿, 吧, 还, 别的, 怎么",
+                        rule: "• Tính từ + 一点儿 (Một chút: 便宜一点儿吧)\n• 一点儿 + Danh từ (Một ít: 买一点儿水果)\n• 怎么 + Động từ (Hỏi cách thức: 怎么写 / 怎么读 / 怎么卖)",
+                        examples: ["太贵了，便宜点儿吧！(Đắt quá, rẻ một chút đi!)", "还要别的吗？(Còn cần gì khác nữa không?)", "这个汉字怎么写？(Chữ Hán này viết như thế nào?)"]
+                    }
+                ]
+            },
+            {
+                lesson: 9,
+                title: "Bài 9: Đổi tiền, Đọc số lớn (百, 千, 万) & Động từ trùng điệp",
+                points: [
+                    {
+                        name: "1. Hệ thống hàng đơn vị số đếm lớn",
+                        rule: "十 (10) → 百 (100) → 千 (1.000) → 万 (10.000). Số 0 ở giữa đọc là 零.",
+                        examples: ["二百零八 (208)", "一千三百一十四 (1.314)", "七千零一 (7.001)", "八万零二百 (80.200)", "五万日元 (50.000 Yên Nhật)"]
+                    },
+                    {
+                        name: "2. Thời lượng 一会儿 & Động từ trùng điệp",
+                        rule: "• 请等一会儿。(Xin đợi một lát.)\n• 我一会儿去银行。(Một lát nữa tôi đi ngân hàng.)\n• Động từ trùng điệp (AA): biểu thị làm thử, nhẹ nhàng: 您数数。(Ngài đếm thử xem.)",
+                        examples: ["请等一会儿。(Xin chờ một lát.)", "这是您的钱，您数数。(Đây là tiền của ngài, ngài đếm lại đi.)"]
+                    }
+                ]
+            },
+            {
+                lesson: 10,
+                title: "Bài 10: Giới từ 在, Trợ từ ngữ khí 呢, A 给 B + V & Đọc mã số",
+                points: [
+                    {
+                        name: "1. Giới từ và Động từ 在",
+                        rule: "• S + 在 + Địa điểm (Ở tại đâu)\n• S + 在 + Địa điểm + V + O (Làm gì ở đâu)\n• S + 在 + V (+ 呢) (Đang làm gì)",
+                        examples: ["他在家。(Anh ấy ở nhà.)", "我爸爸在办公室工作。(Bố tôi làm việc ở văn phòng.)", "我在看书呢。(Tôi đang đọc sách đây.)"]
+                    },
+                    {
+                        name: "2. Bốn chức năng của trợ từ ngữ khí 呢",
+                        rule: "1) Hỏi ngược lại: 你呢？\n2) Hỏi vị trí: 我的手机呢？\n3) Nhấn mạnh câu hỏi có từ để hỏi: 你在做什么呢？\n4) Nhấn mạnh hành động đang diễn ra: 他在家呢。",
+                        examples: ["我是越南人，你呢？(Tôi là người Việt Nam, còn bạn?)", "老师呢？(Thầy giáo đâu rồi?)", "他在家呢。(Thầy ấy đang ở nhà đấy.)"]
+                    },
+                    {
+                        name: "3. Cấu trúc A 给 B + Động từ & Cách đọc số phòng/điện thoại",
+                        rule: "• A 给 B 打电话 (A gọi điện cho B)\n• Số phòng, số nhà, số điện thoại đọc từng chữ số một (không đọc chục/trăm). Số 1 thường đọc là 幺.",
+                        examples: ["我给妈妈打电话。(Tôi gọi điện cho mẹ.)", "他住十八号楼一门六零一房间。(Thầy ấy ở phòng 601, cửa 1, tòa nhà số 18.)", "我知道他家的电话号码。(Tôi biết số điện thoại nhà thầy ấy.)"]
+                    }
+                ]
+            }
+        ];
+
+        const textData = [
+            {
+                lesson: 1,
+                title: "Bài 1: 你好",
+                lines: [
+                    { speaker: "A", text: "你好！" },
+                    { speaker: "B", text: "你好！" }
+                ]
+            },
+            {
+                lesson: 2,
+                title: "Bài 2: 汉语不太难",
+                lines: [
+                    { speaker: "A", text: "你忙吗？" },
+                    { speaker: "B", text: "很忙。" },
+                    { speaker: "A", text: "汉语难吗？" },
+                    { speaker: "B", text: "不太难。" }
+                ]
+            },
+            {
+                lesson: 3,
+                title: "Bài 3: 明天见",
+                lines: [
+                    { speaker: "A", text: "你学英语吗？" },
+                    { speaker: "B", text: "不，学汉语。" },
+                    { speaker: "A", text: "去北京吗？" },
+                    { speaker: "B", text: "对。" },
+                    { speaker: "---", text: "---" },
+                    { speaker: "A", text: "你去邮局寄信吗？" },
+                    { speaker: "B", text: "不去。去银行取钱。" },
+                    { speaker: "A", text: "明天见！" },
+                    { speaker: "B", text: "明天见！" }
+                ]
+            },
+            {
+                lesson: 4,
+                title: "Bài 4: 你去哪儿",
+                lines: [
+                    { speaker: "A", text: "今天星期几？" },
+                    { speaker: "B", text: "今天星期二。" },
+                    { speaker: "A", text: "你去哪儿？" },
+                    { speaker: "B", text: "我去天安门，你去不去？" },
+                    { speaker: "A", text: "不去，我回学校。" },
+                    { speaker: "B", text: "再见！" },
+                    { speaker: "A", text: "再见！" },
+                    { speaker: "---", text: "---" },
+                    { speaker: "A", text: "对不起！" },
+                    { speaker: "B", text: "没关系！" }
+                ]
+            },
+            {
+                lesson: 5,
+                title: "Bài 5: 这是王老师",
+                lines: [
+                    { speaker: "A", text: "这是王老师，这是我爸爸。" },
+                    { speaker: "B", text: "王老师，您好！" },
+                    { speaker: "C", text: "您好！请进！请坐！请喝茶！" },
+                    { speaker: "B", text: "谢谢！" },
+                    { speaker: "C", text: "不客气！工作忙吗？" },
+                    { speaker: "B", text: "不太忙。" },
+                    { speaker: "C", text: "身体好吗？" },
+                    { speaker: "B", text: "很好！" }
+                ]
+            },
+            {
+                lesson: 6,
+                title: "Bài 6: 我学习汉语",
+                lines: [
+                    { speaker: "麦克", text: "请问，你贵姓？" },
+                    { speaker: "张东", text: "我姓张。" },
+                    { speaker: "麦克", text: "你叫什么名字？" },
+                    { speaker: "张东", text: "我叫张东。" },
+                    { speaker: "麦克", text: "你是哪国人？" },
+                    { speaker: "张东", text: "我是中国人。你是哪国人？" },
+                    { speaker: "麦克", text: "我是美国人。" },
+                    { speaker: "张东", text: "认识你很高兴。" },
+                    { speaker: "麦克", text: "认识你我也很高兴。" },
+                    { speaker: "张东", text: "你学习什么？" },
+                    { speaker: "麦克", text: "我学习汉语。" },
+                    { speaker: "张东", text: "汉语难吗？" },
+                    { speaker: "麦克", text: "发音不太难，汉字很难。" },
+                    { speaker: "---", text: "---" },
+                    { speaker: "A", text: "这是什么？" },
+                    { speaker: "B", text: "这是书。" },
+                    { speaker: "A", text: "这是什么书？" },
+                    { speaker: "B", text: "这是中文书。" },
+                    { speaker: "A", text: "这是谁的书？" },
+                    { speaker: "B", text: "这是老师的书。" }
+                ]
+            },
+            {
+                lesson: 7,
+                title: "Bài 7: 你吃什么",
+                lines: [
+                    { speaker: "麦克", text: "中午你去哪儿吃饭？" },
+                    { speaker: "玛丽", text: "我去食堂。" },
+                    { speaker: "麦克", text: "你吃什么？" },
+                    { speaker: "玛丽", text: "我吃馒头。" },
+                    { speaker: "麦克", text: "你要几个？" },
+                    { speaker: "玛丽", text: "一个。你也吃馒头吗？" },
+                    { speaker: "麦克", text: "我不吃馒头，我吃米饭。你喝什么？" },
+                    { speaker: "玛丽", text: "我要一碗鸡蛋汤。" },
+                    { speaker: "麦克", text: "不要，我喝啤酒。" },
+                    { speaker: "玛丽", text: "这些是什么？" },
+                    { speaker: "麦克", text: "这是饺子，这是包子，那是面条儿。" }
+                ]
+            },
+            {
+                lesson: 8,
+                title: "Bài 8: 苹果一斤多少钱",
+                lines: [
+                    { speaker: "A", text: "您好，您买什么？" },
+                    { speaker: "B", text: "我买水果。苹果一斤多少钱？" },
+                    { speaker: "A", text: "六块。" },
+                    { speaker: "B", text: "六块？太贵了。便宜点儿吧。" },
+                    { speaker: "A", text: "你要多少？" },
+                    { speaker: "B", text: "来五个吧。" },
+                    { speaker: "A", text: "还要别的吗？" },
+                    { speaker: "B", text: "橘子怎么卖？" },
+                    { speaker: "A", text: "八块。" },
+                    { speaker: "B", text: "要两斤吧。一共多少钱？" },
+                    { speaker: "A", text: "一共二十一块三。你给二十一吧。" },
+                    { speaker: "B", text: "好。给你钱。" },
+                    { speaker: "A", text: "这是五十，找您二十九块。" }
+                ]
+            },
+            {
+                lesson: 9,
+                title: "Bài 9: 我换人民币",
+                lines: [
+                    { speaker: "玛丽", text: "下午我去图书馆，你去不去？" },
+                    { speaker: "麦克", text: "我不去。我要去银行换钱。" },
+                    { speaker: "---", text: "---" },
+                    { speaker: "麦克", text: "小姐，我换钱。" },
+                    { speaker: "营业员", text: "您换什么钱？" },
+                    { speaker: "麦克", text: "我换人民币。" },
+                    { speaker: "营业员", text: "换多少？" },
+                    { speaker: "麦克", text: "二百美元。" },
+                    { speaker: "营业员", text: "请等一会儿。……先生，给您钱。请数数。" },
+                    { speaker: "麦克", text: "对了。谢谢！" },
+                    { speaker: "营业员", text: "不客气！" }
+                ]
+            },
+            {
+                lesson: 10,
+                title: "Bài 10: 他住哪儿",
+                lines: [
+                    { speaker: "李昌浩", text: "请问，这是办公室吗？" },
+                    { speaker: "老师", text: "是。你找谁？" },
+                    { speaker: "李昌浩", text: "王老师在吗？我是他的学生。" },
+                    { speaker: "老师", text: "他不在。他在家呢。" },
+                    { speaker: "李昌浩", text: "他住哪儿？" },
+                    { speaker: "老师", text: "他住十八号楼一门六零一房间。" },
+                    { speaker: "李昌浩", text: "您知道他家的电话号码吗？" },
+                    { speaker: "老师", text: "知道，六二九三一零七四。" },
+                    { speaker: "李昌浩", text: "谢谢您！" },
+                    { speaker: "老师", text: "不客气！" }
+                ]
+            }
+        ];
+
+        // Kho từ vựng toàn diện (Tách lẻ từng từ từ Bài 1 - Bài 10, Giáo trình + Slide)
+        const vocabData = [
+            // Bài 1
+            { l: 1, w: "你", pos: "đại từ", m: "bạn, anh, chị", type: "core", ex: "你好！你去哪儿？" },
+            { l: 1, w: "好", pos: "tính từ", m: "tốt, khỏe, hay, ngon", type: "core", ex: "我很好。好人。" },
+            { l: 1, w: "一", pos: "số từ", m: "một", type: "core", ex: "一个人，一本书。" },
+            { l: 1, w: "五", pos: "số từ", m: "năm", type: "core", ex: "五个苹果。" },
+            { l: 1, w: "八", pos: "số từ", m: "tám", type: "core", ex: "八块钱。" },
+            { l: 1, w: "大", pos: "tính từ", m: "to, lớn", type: "core", ex: "大人，不大不小。" },
+            { l: 1, w: "不", pos: "phó từ", m: "không, chẳng", type: "core", ex: "不忙，不去。" },
+            { l: 1, w: "口", pos: "danh/lượng từ", m: "miệng; nhân khẩu", type: "core", ex: "你家有几口人？" },
+            { l: 1, w: "白", pos: "tính từ", m: "trắng", type: "core", ex: "白马。" },
+            { l: 1, w: "女", pos: "tính từ", m: "nữ, con gái", type: "core", ex: "女人，女生。" },
+            { l: 1, w: "马", pos: "danh từ", m: "con ngựa", type: "core", ex: "一匹白马。" },
+            { l: 1, w: "小", pos: "tính từ", m: "nhỏ, bé", type: "ext", ex: "不大不小，小鸟。" },
+            { l: 1, w: "心", pos: "danh từ", m: "trái tim, tấm lòng", type: "ext", ex: "好心人。" },
+            { l: 1, w: "零", pos: "số từ", m: "số không (0)", type: "ext", ex: "二零五房间。" },
+            { l: 1, w: "儿子", pos: "danh từ", m: "con trai", type: "ext", ex: "这是我儿子。" },
+            { l: 1, w: "孩子", pos: "danh từ", m: "trẻ em, con cái", type: "ext", ex: "可爱的孩子。" },
+            { l: 1, w: "人", pos: "danh từ", m: "người", type: "ext", ex: "好人，大人。" },
+
+            // Bài 2
+            { l: 2, w: "忙", pos: "tính từ", m: "bận, bận rộn", type: "core", ex: "你忙吗？我很忙。" },
+            { l: 2, w: "吗", pos: "trợ từ", m: "trợ từ nghi vấn (không?)", type: "core", ex: "你好吗？" },
+            { l: 2, w: "很", pos: "phó từ", m: "rất", type: "core", ex: "很好，很难。" },
+            { l: 2, w: "汉语", pos: "danh từ", m: "tiếng Hán", type: "core", ex: "我学习汉语。" },
+            { l: 2, w: "难", pos: "tính từ", m: "khó", type: "core", ex: "汉语不太难。" },
+            { l: 2, w: "太", pos: "phó từ", m: "quá, lắm", type: "core", ex: "太贵了！太难了！" },
+            { l: 2, w: "爸爸", pos: "danh từ", m: "bố, ba", type: "core", ex: "我爸爸很忙。" },
+            { l: 2, w: "妈妈", pos: "danh từ", m: "mẹ, má", type: "core", ex: "我妈妈很好。" },
+            { l: 2, w: "他", pos: "đại từ", m: "anh ấy, ông ấy", type: "core", ex: "他是我朋友。" },
+            { l: 2, w: "她", pos: "đại từ", m: "cô ấy, bà ấy", type: "core", ex: "她是我姐姐。" },
+            { l: 2, w: "它", pos: "đại từ", m: "nó (đồ vật, con vật)", type: "ext", ex: "它是一匹白马。" },
+            { l: 2, w: "男", pos: "tính từ", m: "nam giới, con trai", type: "core", ex: "男人，男生。" },
+            { l: 2, w: "哥哥", pos: "danh từ", m: "anh trai", type: "core", ex: "我哥哥很好。" },
+            { l: 2, w: "弟弟", pos: "danh từ", m: "em trai", type: "core", ex: "我弟弟不忙。" },
+            { l: 2, w: "妹妹", pos: "danh từ", m: "em gái", type: "core", ex: "我妹妹不太忙。" },
+            { l: 2, w: "姐姐", pos: "danh từ", m: "chị gái", type: "ext", ex: "我姐姐很好。" },
+            { l: 2, w: "语言", pos: "danh từ", m: "ngôn ngữ", type: "ext", ex: "我学的语言是汉语。" },
+            { l: 2, w: "越南语", pos: "danh từ", m: "tiếng Việt", type: "ext", ex: "我学越南语。" },
+            { l: 2, w: "都", pos: "phó từ", m: "đều", type: "ext", ex: "他们都很好。" },
+            { l: 2, w: "了", pos: "trợ từ", m: "rồi (trợ từ ngữ khí)", type: "ext", ex: "汉语太难了！" },
+
+            // Bài 3
+            { l: 3, w: "学", pos: "động từ", m: "học", type: "core", ex: "我学汉语。" },
+            { l: 3, w: "英语", pos: "danh từ", m: "tiếng Anh", type: "core", ex: "你学英语吗？" },
+            { l: 3, w: "阿拉伯语", pos: "danh từ", m: "tiếng Ả Rập", type: "core", ex: "他学阿拉伯语。" },
+            { l: 3, w: "德语", pos: "danh từ", m: "tiếng Đức", type: "core", ex: "我学德语。" },
+            { l: 3, w: "俄语", pos: "danh từ", m: "tiếng Nga", type: "core", ex: "她学俄语。" },
+            { l: 3, w: "法语", pos: "danh từ", m: "tiếng Pháp", type: "core", ex: "我姐姐学法语。" },
+            { l: 3, w: "韩国语", pos: "danh từ", m: "tiếng Hàn Quốc", type: "core", ex: "他学韩国语。" },
+            { l: 3, w: "韩语", pos: "danh từ", m: "tiếng Hàn (gọi tắt)", type: "ext", ex: "你学韩语吗？" },
+            { l: 3, w: "日语", pos: "danh từ", m: "tiếng Nhật", type: "core", ex: "我哥哥学日语。" },
+            { l: 3, w: "西班牙语", pos: "danh từ", m: "tiếng Tây Ban Nha", type: "core", ex: "我学西班牙语。" },
+            { l: 3, w: "去", pos: "động từ", m: "đi, đến", type: "core", ex: "我去北京。" },
+            { l: 3, w: "对", pos: "tính từ", m: "đúng, chính xác", type: "core", ex: "对，我学汉语。" },
+            { l: 3, w: "邮局", pos: "danh từ", m: "bưu điện", type: "core", ex: "我去邮局寄信。" },
+            { l: 3, w: "寄", pos: "động từ", m: "gửi (thư, tiền)", type: "core", ex: "寄信，寄钱。" },
+            { l: 3, w: "信", pos: "danh từ", m: "thư, bức thư", type: "core", ex: "我去邮局寄信。" },
+            { l: 3, w: "银行", pos: "danh từ", m: "ngân hàng", type: "core", ex: "我去银行取钱。" },
+            { l: 3, w: "取", pos: "động từ", m: "rút, lấy", type: "core", ex: "去银行取钱。" },
+            { l: 3, w: "钱", pos: "danh từ", m: "tiền", type: "core", ex: "多少钱？" },
+            { l: 3, w: "明天", pos: "danh từ", m: "ngày mai", type: "core", ex: "明天见！" },
+            { l: 3, w: "见", pos: "động từ", m: "gặp, thấy", type: "core", ex: "明天见！" },
+            { l: 3, w: "六", pos: "số từ", m: "sáu", type: "core", ex: "六块。" },
+            { l: 3, w: "七", pos: "số từ", m: "bảy", type: "core", ex: "七天。" },
+            { l: 3, w: "九", pos: "số từ", m: "chín", type: "core", ex: "九个人。" },
+            { l: 3, w: "北京", pos: "danh từ riêng", m: "Bắc Kinh", type: "core", ex: "今天我回北京。" },
+            { l: 3, w: "河内", pos: "danh từ riêng", m: "Hà Nội", type: "ext", ex: "河内是越南的首都。" },
+            { l: 3, w: "首都", pos: "danh từ", m: "thủ đô", type: "ext", ex: "北京是中国的首都。" },
+
+            // Bài 4
+            { l: 4, w: "今天", pos: "danh từ", m: "hôm nay", type: "core", ex: "今天星期几？" },
+            { l: 4, w: "昨天", pos: "danh từ", m: "hôm qua", type: "core", ex: "昨天我去银行。" },
+            { l: 4, w: "星期", pos: "danh từ", m: "tuần, thứ", type: "core", ex: "今天星期二。" },
+            { l: 4, w: "星期一", pos: "danh từ", m: "Thứ Hai", type: "ext", ex: "星期一我去学校。" },
+            { l: 4, w: "星期二", pos: "danh từ", m: "Thứ Ba", type: "core", ex: "今天星期二。" },
+            { l: 4, w: "星期三", pos: "danh từ", m: "Thứ Tư", type: "core", ex: "明天星期三。" },
+            { l: 4, w: "星期四", pos: "danh từ", m: "Thứ Năm", type: "core", ex: "星期四我学习汉语。" },
+            { l: 4, w: "星期五", pos: "danh từ", m: "Thứ Sáu", type: "ext", ex: "星期五我去银行。" },
+            { l: 4, w: "星期六", pos: "danh từ", m: "Thứ Bảy", type: "ext", ex: "星期六我不去学校。" },
+            { l: 4, w: "星期天", pos: "danh từ", m: "Chủ Nhật (khẩu ngữ)", type: "ext", ex: "星期天我在家。" },
+            { l: 4, w: "星期日", pos: "danh từ", m: "Chủ Nhật (văn viết)", type: "ext", ex: "星期日我去天安门。" },
+            { l: 4, w: "几", pos: "đại từ/số từ", m: "mấy, vài", type: "core", ex: "今天星期几？你要几个？" },
+            { l: 4, w: "二", pos: "số từ", m: "hai", type: "core", ex: "星期二，二十。" },
+            { l: 4, w: "三", pos: "số từ", m: "ba", type: "core", ex: "三个人。" },
+            { l: 4, w: "四", pos: "số từ", m: "bốn", type: "core", ex: "四本书。" },
+            { l: 4, w: "哪儿", pos: "đại từ", m: "ở đâu", type: "core", ex: "你去哪儿？" },
+            { l: 4, w: "那儿", pos: "đại từ", m: "ở đó, chỗ kia", type: "core", ex: "我去那儿。" },
+            { l: 4, w: "这儿", pos: "đại từ", m: "ở đây, chỗ này", type: "ext", ex: "我在这儿学习。" },
+            { l: 4, w: "我", pos: "đại từ", m: "tôi", type: "core", ex: "我是越南人。" },
+            { l: 4, w: "回", pos: "động từ", m: "về, trở về", type: "core", ex: "我回学校。" },
+            { l: 4, w: "学校", pos: "danh từ", m: "trường học", type: "core", ex: "我的学校很大。" },
+            { l: 4, w: "再见", pos: "động từ", m: "tạm biệt", type: "core", ex: "老师再见！" },
+            { l: 4, w: "对不起", pos: "động từ", m: "xin lỗi", type: "core", ex: "对不起！——没关系！" },
+            { l: 4, w: "没关系", pos: "cụm từ", m: "không sao, không có gì", type: "core", ex: "没关系！" },
+            { l: 4, w: "天安门", pos: "danh từ riêng", m: "Thiên An Môn", type: "core", ex: "我去天安门。" },
+
+            // Bài 5
+            { l: 5, w: "这", pos: "đại từ", m: "đây, này", type: "core", ex: "这是王老师。" },
+            { l: 5, w: "是", pos: "động từ", m: "là", type: "core", ex: "我是学生。" },
+            { l: 5, w: "老师", pos: "danh từ", m: "giáo viên, thầy cô", type: "core", ex: "王老师，您好！" },
+            { l: 5, w: "您", pos: "đại từ", m: "ngài, ông/bà (kính trọng)", type: "core", ex: "老师，您好！" },
+            { l: 5, w: "请", pos: "động từ", m: "mời, xin mời", type: "core", ex: "请进！请坐！" },
+            { l: 5, w: "进", pos: "động từ", m: "vào", type: "core", ex: "请进！" },
+            { l: 5, w: "坐", pos: "động từ", m: "ngồi", type: "core", ex: "请坐！" },
+            { l: 5, w: "喝", pos: "động từ", m: "uống", type: "core", ex: "喝茶，喝水。" },
+            { l: 5, w: "茶", pos: "danh từ", m: "trà, chè", type: "core", ex: "请喝茶！" },
+            { l: 5, w: "谢谢", pos: "động từ", m: "cảm ơn", type: "core", ex: "谢谢你！谢谢老师！" },
+            { l: 5, w: "不客气", pos: "cụm từ", m: "không có gì, đừng khách sáo", type: "core", ex: "不客气！" },
+            { l: 5, w: "客气", pos: "tính từ", m: "khách sáo", type: "core", ex: "你太客气了。" },
+            { l: 5, w: "工作", pos: "danh/động từ", m: "công việc / làm việc", type: "core", ex: "工作忙吗？他在银行工作。" },
+            { l: 5, w: "身体", pos: "danh từ", m: "sức khỏe, cơ thể", type: "core", ex: "你身体好吗？" },
+            { l: 5, w: "十", pos: "số từ", m: "mười", type: "core", ex: "十个人。" },
+            { l: 5, w: "日", pos: "danh từ", m: "ngày, mặt trời", type: "core", ex: "星期日。" },
+            { l: 5, w: "王", pos: "danh từ riêng", m: "Họ Vương", type: "core", ex: "王老师。" },
+            { l: 5, w: "张", pos: "danh từ riêng", m: "Họ Trương", type: "core", ex: "张老师。" },
+            { l: 5, w: "学生", pos: "danh từ", m: "học sinh", type: "ext", ex: "我是老师的学生。" },
+            { l: 5, w: "大学生", pos: "danh từ", m: "sinh viên đại học", type: "ext", ex: "我是大学生。" },
+            { l: 5, w: "水", pos: "danh từ", m: "nước", type: "ext", ex: "我喝水。" },
+            { l: 5, w: "酒", pos: "danh từ", m: "rượu", type: "ext", ex: "我不喝酒。" },
+            { l: 5, w: "咖啡", pos: "danh từ", m: "cà phê", type: "ext", ex: "他喝咖啡。" },
+            { l: 5, w: "吃饭", pos: "động từ", m: "ăn cơm", type: "ext", ex: "我请你吃饭。" },
+
+            // Bài 6
+            { l: 6, w: "请问", pos: "động từ", m: "xin hỏi", type: "core", ex: "请问，你贵姓？" },
+            { l: 6, w: "问", pos: "động từ", m: "hỏi", type: "core", ex: "我问老师。" },
+            { l: 6, w: "贵姓", pos: "danh từ", m: "quý danh (hỏi họ lịch sự)", type: "core", ex: "请问，您贵姓？" },
+            { l: 6, w: "姓", pos: "động/danh từ", m: "họ", type: "core", ex: "我姓张。" },
+            { l: 6, w: "叫", pos: "động từ", m: "gọi, tên là", type: "core", ex: "你叫什么名字？" },
+            { l: 6, w: "名字", pos: "danh từ", m: "tên", type: "core", ex: "我的名字叫张东。" },
+            { l: 6, w: "哪", pos: "đại từ", m: "nào", type: "core", ex: "你是哪国人？" },
+            { l: 6, w: "国", pos: "danh từ", m: "nước, quốc gia", type: "core", ex: "中国，美国。" },
+            { l: 6, w: "认识", pos: "động từ", m: "quen biết, nhận biết", type: "core", ex: "认识你很高兴。" },
+            { l: 6, w: "高兴", pos: "tính từ", m: "vui vẻ, vui mừng", type: "core", ex: "今天我很高兴。" },
+            { l: 6, w: "也", pos: "phó từ", m: "cũng", type: "core", ex: "我也是学生。" },
+            { l: 6, w: "学习", pos: "động từ", m: "học tập", type: "core", ex: "我学习汉语。" },
+            { l: 6, w: "什么", pos: "đại từ", m: "cái gì, gì", type: "core", ex: "这是什么？" },
+            { l: 6, w: "发音", pos: "danh/động từ", m: "phát âm", type: "core", ex: "汉语发音不太难。" },
+            { l: 6, w: "汉字", pos: "danh từ", m: "chữ Hán", type: "core", ex: "汉字很难。" },
+            { l: 6, w: "书", pos: "danh từ", m: "sách", type: "core", ex: "这是中文书。" },
+            { l: 6, w: "谁", pos: "đại từ", m: "ai", type: "core", ex: "这是谁的书？" },
+            { l: 6, w: "的", pos: "trợ từ", m: "của (trợ từ kết cấu)", type: "core", ex: "我的朋友。" },
+            { l: 6, w: "那", pos: "đại từ", m: "đó, kia", type: "core", ex: "那是什么杂志？" },
+            { l: 6, w: "杂志", pos: "danh từ", m: "tạp chí", type: "core", ex: "英文杂志。" },
+            { l: 6, w: "中文", pos: "danh từ", m: "tiếng Trung (văn tự/ngôn ngữ)", type: "core", ex: "中文书。" },
+            { l: 6, w: "英文", pos: "danh từ", m: "tiếng Anh", type: "core", ex: "英文杂志。" },
+            { l: 6, w: "日文", pos: "danh từ", m: "tiếng Nhật", type: "core", ex: "日文书。" },
+            { l: 6, w: "朋友", pos: "danh từ", m: "bạn bè", type: "core", ex: "他是我朋友。" },
+            { l: 6, w: "中国", pos: "danh từ riêng", m: "Trung Quốc", type: "core", ex: "我是中国人。" },
+            { l: 6, w: "美国", pos: "danh từ riêng", m: "Nước Mỹ", type: "core", ex: "麦克是美国人。" },
+            { l: 6, w: "越南", pos: "danh từ riêng", m: "Việt Nam", type: "core", ex: "我是越南人。" },
+            { l: 6, w: "麦克", pos: "danh từ riêng", m: "Mike (tên riêng)", type: "core", ex: "麦克学习汉语。" },
+            { l: 6, w: "张东", pos: "danh từ riêng", m: "Trương Đông (tên riêng)", type: "core", ex: "我叫张东。" },
+            { l: 6, w: "国家", pos: "danh từ", m: "đất nước, quốc gia", type: "ext", ex: "越南是我的国家。" },
+            { l: 6, w: "介绍", pos: "động từ", m: "giới thiệu", type: "ext", ex: "我先介绍一下儿。" },
+            { l: 6, w: "留学生", pos: "danh từ", m: "lưu học sinh", type: "ext", ex: "我们都是留学生。" },
+
+            // Bài 7
+            { l: 7, w: "中午", pos: "danh từ", m: "buổi trưa", type: "core", ex: "中午你去哪儿吃饭？" },
+            { l: 7, w: "吃", pos: "động từ", m: "ăn", type: "core", ex: "你吃什么？" },
+            { l: 7, w: "饭", pos: "danh từ", m: "cơm, bữa ăn", type: "core", ex: "去食堂吃饭。" },
+            { l: 7, w: "食堂", pos: "danh từ", m: "nhà ăn, căng tin", type: "core", ex: "我去食堂。" },
+            { l: 7, w: "馒头", pos: "danh từ", m: "bánh màn thầu", type: "core", ex: "我吃馒头。" },
+            { l: 7, w: "要", pos: "động từ", m: "muốn, cần", type: "core", ex: "你要几个？" },
+            { l: 7, w: "个", pos: "lượng từ", m: "cái, chiếc (lượng từ chung)", type: "core", ex: "一个馒头。" },
+            { l: 7, w: "米饭", pos: "danh từ", m: "cơm trắng", type: "core", ex: "我吃米饭。" },
+            { l: 7, w: "米", pos: "danh từ", m: "gạo", type: "core", ex: "大米。" },
+            { l: 7, w: "碗", pos: "danh/lượng từ", m: "cái bát / bát", type: "core", ex: "一碗米饭。" },
+            { l: 7, w: "鸡蛋", pos: "danh từ", m: "trứng gà", type: "core", ex: "两个鸡蛋。" },
+            { l: 7, w: "鸡", pos: "danh từ", m: "con gà", type: "core", ex: "一只鸡。" },
+            { l: 7, w: "蛋", pos: "danh từ", m: "trứng", type: "core", ex: "鸡蛋。" },
+            { l: 7, w: "汤", pos: "danh từ", m: "canh, súp", type: "core", ex: "一碗鸡蛋汤。" },
+            { l: 7, w: "啤酒", pos: "danh từ", m: "bia", type: "core", ex: "我喝啤酒。" },
+            { l: 7, w: "这些", pos: "đại từ", m: "những thứ này", type: "core", ex: "这些是什么？" },
+            { l: 7, w: "一些", pos: "số lượng từ", m: "một ít, một vài", type: "core", ex: "买一些水果。" },
+            { l: 7, w: "那些", pos: "đại từ", m: "những thứ kia", type: "core", ex: "那些是英文杂志。" },
+            { l: 7, w: "饺子", pos: "danh từ", m: "sủi cảo", type: "core", ex: "这是饺子。" },
+            { l: 7, w: "包子", pos: "danh từ", m: "bánh bao", type: "core", ex: "这是包子。" },
+            { l: 7, w: "面条儿", pos: "danh từ", m: "mì sợi", type: "core", ex: "一碗面条儿。" },
+            { l: 7, w: "玛丽", pos: "danh từ riêng", m: "Mary (tên riêng)", type: "core", ex: "玛丽去食堂。" },
+            { l: 7, w: "早上", pos: "danh từ", m: "buổi sáng sớm", type: "ext", ex: "早上我喝咖啡。" },
+            { l: 7, w: "上午", pos: "danh từ", m: "buổi sáng", type: "ext", ex: "明天上午我学习汉语。" },
+            { l: 7, w: "晚上", pos: "danh từ", m: "buổi tối", type: "ext", ex: "晚上我在家。" },
+            { l: 7, w: "位", pos: "lượng từ", m: "vị (lượng từ kính trọng cho người)", type: "ext", ex: "一位老师。" },
+            { l: 7, w: "本", pos: "lượng từ", m: "quyển, cuốn", type: "ext", ex: "一本书。" },
+            { l: 7, w: "杯", pos: "lượng từ", m: "cốc, ly", type: "ext", ex: "一杯茶，一杯啤酒。" },
+            { l: 7, w: "瓶", pos: "lượng từ", m: "chai, lọ", type: "ext", ex: "一瓶水。" },
+            { l: 7, w: "筷子", pos: "danh từ", m: "đôi đũa", type: "ext", ex: "一双筷子。" },
+            { l: 7, w: "词典", pos: "danh từ", m: "từ điển", type: "ext", ex: "一本汉越词典。" },
+            { l: 7, w: "电脑", pos: "danh từ", m: "máy vi tính", type: "ext", ex: "我的电脑。" },
+            { l: 7, w: "手机", pos: "danh từ", m: "điện thoại di động", type: "ext", ex: "这是谁的手机？" },
+
+            // Bài 8
+            { l: 8, w: "买", pos: "động từ", m: "mua", type: "core", ex: "我买水果。" },
+            { l: 8, w: "水果", pos: "danh từ", m: "hoa quả, trái cây", type: "core", ex: "买一些水果。" },
+            { l: 8, w: "苹果", pos: "danh từ", m: "quả táo", type: "core", ex: "苹果一斤多少钱？" },
+            { l: 8, w: "斤", pos: "lượng từ", m: "cân Trung Quốc (0,5 kg)", type: "core", ex: "两斤苹果。" },
+            { l: 8, w: "公斤", pos: "lượng từ", m: "kilôgam (1 kg)", type: "core", ex: "一公斤苹果。" },
+            { l: 8, w: "多少", pos: "đại từ", m: "bao nhiêu", type: "core", ex: "一共多少钱？" },
+            { l: 8, w: "多", pos: "tính từ", m: "nhiều", type: "core", ex: "这里的书很多。" },
+            { l: 8, w: "少", pos: "tính từ", m: "ít", type: "core", ex: "人很少。" },
+            { l: 8, w: "块", pos: "lượng từ", m: "đồng, tệ (khẩu ngữ)", type: "core", ex: "六块钱。" },
+            { l: 8, w: "元", pos: "lượng từ", m: "đồng, tệ (văn viết)", type: "core", ex: "二十一元。" },
+            { l: 8, w: "角", pos: "lượng từ", m: "hào (văn viết, 1 tệ = 10 hào)", type: "core", ex: "三角。" },
+            { l: 8, w: "毛", pos: "lượng từ", m: "hào (khẩu ngữ)", type: "core", ex: "三毛钱。" },
+            { l: 8, w: "分", pos: "lượng từ", m: "xu (1 hào = 10 xu)", type: "core", ex: "五分钱。" },
+            { l: 8, w: "贵", pos: "tính từ", m: "đắt", type: "core", ex: "太贵了！" },
+            { l: 8, w: "便宜", pos: "tính từ", m: "rẻ", type: "core", ex: "便宜点儿吧。" },
+            { l: 8, w: "一点儿", pos: "số lượng từ", m: "một chút, một ít", type: "core", ex: "便宜一点儿吧。" },
+            { l: 8, w: "来", pos: "động từ", m: "đến; lấy, gọi (hàng/món)", type: "core", ex: "来五个吧。" },
+            { l: 8, w: "吧", pos: "trợ từ", m: "đi, nhé, nhỉ (thương lượng)", type: "core", ex: "我们去吧！" },
+            { l: 8, w: "还", pos: "phó từ", m: "còn, vẫn còn", type: "core", ex: "还要别的吗？" },
+            { l: 8, w: "别的", pos: "đại từ", m: "khác, cái khác", type: "core", ex: "还要别的吗？" },
+            { l: 8, w: "橘子", pos: "danh từ", m: "quả quýt", type: "core", ex: "橘子怎么卖？" },
+            { l: 8, w: "怎么", pos: "đại từ", m: "thế nào, làm sao", type: "core", ex: "这个汉字怎么写？" },
+            { l: 8, w: "卖", pos: "động từ", m: "bán", type: "core", ex: "橘子八块一斤卖。" },
+            { l: 8, w: "两", pos: "số từ", m: "hai (dùng trước lượng từ)", type: "core", ex: "两斤，两个人。" },
+            { l: 8, w: "一共", pos: "phó từ", m: "tổng cộng", type: "core", ex: "一共多少钱？" },
+            { l: 8, w: "给", pos: "động/giới từ", m: "đưa cho / cho", type: "core", ex: "给你钱。" },
+            { l: 8, w: "找", pos: "động từ", m: "trả lại tiền thừa; tìm", type: "core", ex: "找您二十九块。" },
+            { l: 8, w: "有", pos: "động từ", m: "có", type: "ext", ex: "我有两本词典。" },
+            { l: 8, w: "没有", pos: "động từ", m: "không có", type: "ext", ex: "我没有美元。" },
+            { l: 8, w: "桌子", pos: "danh từ", m: "cái bàn", type: "ext", ex: "一张桌子。" },
+            { l: 8, w: "椅子", pos: "danh từ", m: "cái ghế", type: "ext", ex: "一把椅子。" },
+
+            // Bài 9
+            { l: 9, w: "下午", pos: "danh từ", m: "buổi chiều", type: "core", ex: "下午我去图书馆。" },
+            { l: 9, w: "图书馆", pos: "danh từ", m: "thư viện", type: "core", ex: "下午我去图书馆。" },
+            { l: 9, w: "换", pos: "động từ", m: "đổi, trao đổi", type: "core", ex: "我去银行换钱。" },
+            { l: 9, w: "人民币", pos: "danh từ", m: "Nhân dân tệ (tiền TQ)", type: "core", ex: "我换人民币。" },
+            { l: 9, w: "人民", pos: "danh từ", m: "nhân dân", type: "core", ex: "中国人民。" },
+            { l: 9, w: "美元", pos: "danh từ", m: "Đô la Mỹ", type: "core", ex: "二百美元。" },
+            { l: 9, w: "日元", pos: "danh từ", m: "Yên Nhật", type: "core", ex: "五万日元。" },
+            { l: 9, w: "欧元", pos: "danh từ", m: "Đồng Euro", type: "core", ex: "三百欧元。" },
+            { l: 9, w: "港币", pos: "danh từ", m: "Đô la Hồng Kông", type: "core", ex: "换港币。" },
+            { l: 9, w: "越南盾", pos: "danh từ", m: "Việt Nam đồng", type: "ext", ex: "换越南盾。" },
+            { l: 9, w: "百", pos: "số từ", m: "trăm", type: "core", ex: "二百美元。" },
+            { l: 9, w: "千", pos: "số từ", m: "nghìn", type: "core", ex: "三千块。" },
+            { l: 9, w: "万", pos: "số từ", m: "vạn (10.000)", type: "core", ex: "五万日元。" },
+            { l: 9, w: "营业员", pos: "danh từ", m: "nhân viên giao dịch, bán hàng", type: "core", ex: "银行的营业员。" },
+            { l: 9, w: "等", pos: "động từ", m: "đợi, chờ", type: "core", ex: "请等一会儿。" },
+            { l: 9, w: "一会儿", pos: "số lượng từ", m: "một lát, một chốc", type: "core", ex: "请等一会儿。" },
+            { l: 9, w: "先生", pos: "danh từ", m: "ông, ngài, tiên sinh", type: "core", ex: "先生，给您钱。" },
+            { l: 9, w: "小姐", pos: "danh từ", m: "cô, tiểu thư", type: "core", ex: "小姐，我换钱。" },
+            { l: 9, w: "女士", pos: "danh từ", m: "quý bà, nữ sĩ", type: "ext", ex: "王女士，您好！" },
+            { l: 9, w: "数", pos: "động từ", m: "đếm", type: "core", ex: "请数数。" },
+            { l: 9, w: "香港", pos: "danh từ riêng", m: "Hồng Kông", type: "core", ex: "我去香港。" },
+
+            // Bài 10
+            { l: 10, w: "办公室", pos: "danh từ", m: "văn phòng", type: "core", ex: "这是办公室吗？" },
+            { l: 10, w: "办公", pos: "động từ", m: "làm việc cơ quan", type: "core", ex: "他在那儿办公。" },
+            { l: 10, w: "找", pos: "động từ", m: "tìm, kiếm", type: "core", ex: "你找谁？" },
+            { l: 10, w: "在", pos: "động/giới/phó từ", m: "ở, có mặt; đang", type: "core", ex: "王老师在吗？他在家呢。" },
+            { l: 10, w: "家", pos: "danh từ", m: "nhà, gia đình", type: "core", ex: "他在家呢。" },
+            { l: 10, w: "呢", pos: "trợ từ", m: "trợ từ ngữ khí (đâu rồi? / đang...đấy)", type: "core", ex: "我的手机呢？他在家呢。" },
+            { l: 10, w: "住", pos: "động từ", m: "sống, cư trú", type: "core", ex: "他住哪儿？" },
+            { l: 10, w: "楼", pos: "danh từ", m: "tòa nhà, tầng lầu", type: "core", ex: "十八号楼。" },
+            { l: 10, w: "门", pos: "danh từ", m: "cửa, cổng", type: "core", ex: "一门，请开门。" },
+            { l: 10, w: "房间", pos: "danh từ", m: "phòng, căn phòng", type: "core", ex: "六零一房间。" },
+            { l: 10, w: "号", pos: "danh từ", m: "số, số hiệu", type: "core", ex: "十八号楼。" },
+            { l: 10, w: "号码", pos: "danh từ", m: "mã số, số (điện thoại/phòng)", type: "core", ex: "电话号码。" },
+            { l: 10, w: "知道", pos: "động từ", m: "biết, biết được", type: "core", ex: "我知道他家的电话号码。" },
+            { l: 10, w: "电话", pos: "danh từ", m: "điện thoại", type: "core", ex: "这是我家的电话。" },
+            { l: 10, w: "打电话", pos: "động từ", m: "gọi điện thoại", type: "core", ex: "我给妈妈打电话。" },
+            { l: 10, w: "李昌浩", pos: "danh từ riêng", m: "Lý Xương Hạo (tên riêng)", type: "core", ex: "李昌浩是王老师的学生。" },
+            { l: 10, w: "座", pos: "lượng từ", m: "tòa (lượng từ cho tòa nhà lớn)", type: "ext", ex: "一座大楼。" },
+            { l: 10, w: "开门", pos: "động từ", m: "mở cửa", type: "ext", ex: "请开门。" },
+            { l: 10, w: "关门", pos: "động từ", m: "đóng cửa", type: "ext", ex: "请关门。" }
+        ];
+
+        // =========================================================================
+        // DỮ LIỆU BÀI TẬP ĐA DẠNG (GỒM ĐỌC ĐOẠN VĂN DÀI & NGHE ĐOẠN VĂN)
+        // =========================================================================
+        // DỮ LIỆU BÀI TẬP ĐA DẠNG (KHÔNG PINYIN, KHÔNG GỢI Ý)
+        // =========================================================================
+
+        const exercisesDB = {
+            fill: [
+                {
+                    id: "f1", lesson: 1, topic: "Phủ định & Từ vựng B1",
+                    q: "这匹马___大___小。(Con ngựa này không to không nhỏ.)",
+                    options: ["不 / 不", "很 / 很", "太 / 了", "很 / 不"],
+                    answer: "不 / 不",
+                    explain: "Cấu trúc '不 + Tính từ + 不 + Tính từ' biểu thị mức độ vừa phải: 不大不小 (không to không nhỏ)."
+                },
+                {
+                    id: "f2", lesson: 2, topic: "Phó từ mức độ & Nghi vấn B2",
+                    q: "A: 汉语难___？ B: ___难。(Tiếng Hán khó không? Không khó lắm.)",
+                    options: ["吗 / 不太", "呢 / 很", "吧 / 太", "吗 / 很"],
+                    answer: "吗 / 不太",
+                    explain: "Câu hỏi có/không dùng trợ từ 吗 ở cuối câu; 'không ... lắm' dùng 不太 + Tính từ."
+                },
+                {
+                    id: "f3", lesson: 3, topic: "Câu liên động B3",
+                    q: "今天下午我去银行___钱，不去邮局___信。",
+                    options: ["取 / 寄", "寄 / 取", "买 / 卖", "换 / 数"],
+                    answer: "取 / 寄",
+                    explain: "Ngân hàng (银行) đi với rút tiền (取钱); Bưu điện (邮局) đi với gửi thư (寄信)."
+                },
+                {
+                    id: "f4", lesson: 4, topic: "Thời gian & Đại từ nơi chốn B4",
+                    q: "今天星期___？我回学校，你去___？",
+                    options: ["几 / 哪儿", "多少 / 那儿", "什么 / 哪儿", "几 / 谁"],
+                    answer: "几 / 哪儿",
+                    explain: "Hỏi thứ trong tuần dùng 星期几; hỏi đi đâu dùng 去哪儿."
+                },
+                {
+                    id: "f5", lesson: 5, topic: "Giao tiếp lịch sự & Trợ từ 的 B5",
+                    q: "王老师，___好！请进，请___茶！",
+                    options: ["您 / 喝", "你 / 吃", "我 / 喝", "您 / 吃"],
+                    answer: "您 / 喝",
+                    explain: "Chào thầy giáo dùng đại từ kính trọng 您; mời uống trà dùng 喝茶."
+                },
+                {
+                    id: "f6", lesson: 6, topic: "Đại từ nghi vấn & Phó từ B6",
+                    q: "A: 你是___国人？ B: 我是越南人。他___是越南人。",
+                    options: ["哪 / 也", "那 / 都", "什么 / 也", "谁 / 还"],
+                    answer: "哪 / 也",
+                    explain: "Hỏi quốc tịch dùng 哪国人; biểu thị sự giống nhau ('cũng') dùng phó từ 也 trước động từ 是."
+                },
+                {
+                    id: "f7", lesson: 7, topic: "Lượng từ B7",
+                    q: "中午我去食堂吃一___米饭，喝一___鸡蛋汤。",
+                    options: ["碗 / 碗", "个 / 杯", "斤 / 碗", "本 / 瓶"],
+                    answer: "碗 / 碗",
+                    explain: "Lượng từ của cơm (米饭) và canh (汤) đều là 碗 (bát)."
+                },
+                {
+                    id: "f8", lesson: 8, topic: "Phân biệt 两 / 二 & Giá cả B8",
+                    q: "苹果六块钱一斤，我要___斤，一共___块钱。",
+                    options: ["两 / 十二", "二 / 十二", "两 / 两十", "二 / 两十"],
+                    answer: "两 / 十二",
+                    explain: "Trước lượng từ (斤) dùng 两 (两斤); số đếm mười hai dùng 十二."
+                },
+                {
+                    id: "f9", lesson: 9, topic: "Đổi tiền & Thời lượng B9",
+                    q: "先生，您换五万日元的人民币，请等___，这是您的钱，您___。",
+                    options: ["一会儿 / 数数", "一点儿 / 看看", "一下 / 问问", "一共 / 找找"],
+                    answer: "一会儿 / 数数",
+                    explain: "Chờ một lát dùng 等一会儿; nhân viên giao dịch mời khách đếm lại tiền dùng động từ trùng điệp 数数."
+                },
+                {
+                    id: "f10", lesson: 10, topic: "Giới từ 在 & Trợ từ 呢 B10",
+                    q: "王老师不在办公室，他___家___。我给他打___。",
+                    options: ["在 / 呢 / 电话", "去 / 吗 / 电话", "住 / 吧 / 号码", "在 / 吗 / 办公室"],
+                    answer: "在 / 呢 / 电话",
+                    explain: "他在家呢 (Thầy ấy đang ở nhà đấy - 呢 nhấn mạnh trạng thái); 打电话 (gọi điện thoại)."
+                }
+            ],
+
+            order: [
+                {
+                    id: "o1", lesson: 2, topic: "Trật tự sở hữu & Phó từ B2",
+                    words: ["都", "爸爸", "很好", "妈妈", "我"],
+                    answer: "我爸爸妈妈都很好",
+                    explain: "Người sở hữu (我) đứng trước người thân (爸爸妈妈), phó từ 都 đứng trước tính từ 很好."
+                },
+                {
+                    id: "o2", lesson: 3, topic: "Câu liên động B3",
+                    words: ["寄信", "明天", "去", "我", "邮局"],
+                    answer: "明天我去邮局寄信",
+                    explain: "Thời gian (明天) + Chủ ngữ (我) + 去 + Địa điểm (邮局) + Mục đích (寄信)."
+                },
+                {
+                    id: "o3", lesson: 5, topic: "Định ngữ với 的 B5",
+                    words: ["是", "朋友", "这", "的", "我"],
+                    answer: "这是我的朋友",
+                    explain: "Chủ ngữ (这) + 是 + Định ngữ (我的) + Trung tâm ngữ (朋友)."
+                },
+                {
+                    id: "o4", lesson: 6, topic: "Câu hỏi với 谁 B6",
+                    words: ["的", "杂志", "英文", "谁", "是", "那"],
+                    answer: "那是谁的英文杂志",
+                    explain: "Chủ ngữ (那) + 是 + Đại từ sở hữu (谁的) + Cụm danh từ (英文杂志)."
+                },
+                {
+                    id: "o5", lesson: 7, topic: "Trật tự thời gian B7",
+                    words: ["学习", "上午", "汉语", "我", "明天"],
+                    answer: "明天上午我学习汉语",
+                    explain: "Thời gian sắp xếp từ lớn đến nhỏ: 明天 (ngày mai) -> 上午 (buổi sáng) + S + V + O."
+                },
+                {
+                    id: "o6", lesson: 8, topic: "Hỏi cách thức với 怎么 B8",
+                    words: ["汉字", "写", "这个", "怎么"],
+                    answer: "这个汉字怎么写",
+                    explain: "Chủ ngữ (这个汉字) + 怎么 + Động từ (写)."
+                },
+                {
+                    id: "o7", lesson: 10, topic: "Cấu trúc A 给 B + V B10",
+                    words: ["打电话", "爸爸", "在", "妈妈", "给", "办公室"],
+                    answer: "爸爸在办公室给妈妈打电话",
+                    explain: "S (爸爸) + 在 + Địa điểm (办公室) + 给 + Đối tượng (妈妈) + Hành động (打电话)."
+                },
+                {
+                    id: "o8", lesson: 10, topic: "Địa chỉ trong tiếng Trung (Lớn -> Nhỏ) B10",
+                    words: ["房间", "十八号楼", "住", "他", "六零一", "一门"],
+                    answer: "他住十八号楼一门六零一房间",
+                    explain: "Địa chỉ tiếng Trung xếp từ lớn đến nhỏ: Tòa nhà (十八号楼) -> Cửa (一门) -> Phòng (六零一房间)."
+                }
+            ],
+
+            judge: [
+                {
+                    id: "j1", lesson: 4, topic: "Lỗi dùng thừa 吗 trong câu chính phản",
+                    sentence: "你去不去天安门吗？",
+                    isCorrect: false,
+                    explain: "SAI. Câu hỏi chính phản (去不去) tuyệt đối không được thêm 吗 ở cuối câu. Sửa: 你去不去天安门？"
+                },
+                {
+                    id: "j2", lesson: 6, topic: "Lỗi dùng thừa 吗 với đại từ nghi vấn",
+                    sentence: "你是哪国人吗？",
+                    isCorrect: false,
+                    explain: "SAI. Câu đã có đại từ nghi vấn (哪) thì không dùng trợ từ 吗. Sửa: 你是哪国人？"
+                },
+                {
+                    id: "j3", lesson: 6, topic: "Vị trí phó từ 也 và 都",
+                    sentence: "我们也都学汉语。",
+                    isCorrect: true,
+                    explain: "ĐÚNG. Khi 也 và 都 cùng xuất hiện, 也 luôn đứng trước 都 và đứng trước động từ."
+                },
+                {
+                    id: "j4", lesson: 8, topic: "Cách dùng 二 và 两 trước lượng từ",
+                    sentence: "我要买二斤苹果。",
+                    isCorrect: false,
+                    explain: "SAI. Trước lượng từ (斤) bắt buộc dùng 两 thay vì 二. Sửa: 我要买两斤苹果。"
+                },
+                {
+                    id: "j5", lesson: 7, topic: "Trật tự thời gian trong tiếng Trung",
+                    sentence: "我学习汉语明天上午。",
+                    isCorrect: false,
+                    explain: "SAI. Từ chỉ thời gian không đặt ở cuối câu mà phải đặt đầu câu hoặc ngay sau chủ ngữ. Sửa: 明天上午我学习汉语。"
+                },
+                {
+                    id: "j6", lesson: 5, topic: "Danh từ chỉ lĩnh vực làm định ngữ",
+                    sentence: "她是我们的中文老师。",
+                    isCorrect: true,
+                    explain: "ĐÚNG. 中文 bổ nghĩa phân loại cho 老师 nên không cần 的 giữa 中文 và 老师."
+                },
+                {
+                    id: "j7", lesson: 10, topic: "Cấu trúc A 给 B 打电话",
+                    sentence: "我打电话给妈妈。",
+                    isCorrect: false,
+                    explain: "SAI trật tự ngữ pháp tiếng Trung. Giới từ 给 + đối tượng phải đặt trước động từ: 我给妈妈打电话。"
+                },
+                {
+                    id: "j8", lesson: 10, topic: "Trợ từ ngữ khí 呢 hỏi vị trí",
+                    sentence: "我的手机呢？",
+                    isCorrect: true,
+                    explain: "ĐÚNG. Danh từ + 呢？ dùng để hỏi người hoặc vật đang ở đâu."
+                }
+            ],
+
+            dialogue: [
+                {
+                    id: "d1", lesson: 4, topic: "Giao tiếp xin lỗi & đáp lại",
+                    prompt: "A: 对不起！",
+                    options: ["没关系！", "不客气！", "谢谢！", "再见！"],
+                    answer: "没关系！",
+                    explain: "Đáp lại lời xin lỗi (对不起) là 没关系 (Không sao đâu). Đáp lại lời cảm ơn (谢谢) mới là 不客气."
+                },
+                {
+                    id: "d2", lesson: 5, topic: "Giao tiếp khi khách cảm ơn",
+                    prompt: "A: 请喝茶！ B: 谢谢！ A: ___",
+                    options: ["不客气！", "没关系！", "对不起！", "请问！"],
+                    answer: "不客气！",
+                    explain: "Đáp lại lời cảm ơn (谢谢) dùng 不客气 (Không có gì / Đừng khách sáo)."
+                },
+                {
+                    id: "d3", lesson: 6, topic: "Hỏi họ một cách lịch sự",
+                    prompt: "A: 请问，您贵姓？ B: ___",
+                    options: ["我姓王。", "我叫王老师。", "我是中国人。", "认识你很高兴。"],
+                    answer: "我姓王。",
+                    explain: "Khi được hỏi 贵姓 (Quý danh/Họ của ngài), cách trả lời chuẩn xác là 我姓 + [Họ]."
+                },
+                {
+                    id: "d4", lesson: 8, topic: "Mua bán tại chợ/cửa hàng",
+                    prompt: "A: 苹果六块一斤。 B: 太贵了，___。",
+                    options: ["便宜点儿吧", "还要别的吗", "找您二十块", "一共多少钱"],
+                    answer: "便宜点儿吧",
+                    explain: "Khi chê đắt (太贵了), người mua thường mặc cả: 便宜点儿吧 (Rẻ một chút đi)."
+                },
+                {
+                    id: "d5", lesson: 9, topic: "Giao dịch tại ngân hàng",
+                    prompt: "营业员: 先生，给您钱。请___。",
+                    options: ["数数", "等一会儿", "换钱", "取钱"],
+                    answer: "数数",
+                    explain: "Nhân viên giao dịch đưa tiền cho khách và mời khách đếm lại: 请数数。"
+                },
+                {
+                    id: "d6", lesson: 10, topic: "Hỏi thăm vị trí người khác",
+                    prompt: "A: 请问，王老师在吗？ B: ___",
+                    options: ["他不在，他在家呢。", "他住十八号楼。", "这是办公室。", "我给老师打电话。"],
+                    answer: "他不在，他在家呢。",
+                    explain: "Câu hỏi xác nhận sự có mặt (在吗), trả lời có mặt (在) hoặc không có mặt (不在，他在家呢)."
+                }
+            ],
+
+            translate: [
+                {
+                    id: "t1", lesson: 5, topic: "Dịch câu định ngữ & sở hữu",
+                    prompt: "Dịch sang tiếng Trung: 'Cô ấy là một giáo viên rất tốt.'",
+                    options: ["她是很好的老师。", "她是好很的老师。", "她是很好的的老师。", "她是老师很好。"],
+                    answer: "她是很好的老师。",
+                    explain: "Tính từ có phó từ mức độ bổ nghĩa làm định ngữ (很好) bắt buộc thêm 的 trước danh từ (老师): 很好的老师."
+                },
+                {
+                    id: "t2", lesson: 6, topic: "Dịch câu định ngữ động từ",
+                    prompt: "Dịch sang tiếng Trung: 'Ngôn ngữ tôi học là tiếng Trung.'",
+                    options: ["我学的语言是汉语。", "语言我学是汉语。", "我学语言的是汉语。", "我的是语言学汉语。"],
+                    answer: "我学的语言是汉语。",
+                    explain: "Cụm động từ làm định ngữ (我学) + 的 + Trung tâm ngữ (语言) + 是 + 汉语."
+                }
+            ],
+
+            reading: [
+                {
+                    id: "r1", lesson: 7, topic: "Đọc hiểu đoạn văn dài (Bài 1 - Bài 7)",
+                    passage: "大家好！我叫张东，我是中国人，今年是北京语言大学的学生。我学习英语和法语，英语不太难，法语很难。我有一个好朋友，他叫麦克，是美国人。麦克学习汉语，他说汉语发音不太难，但是汉字很难。今天是星期三，中午我和麦克一起去学校食堂吃饭。我吃两个馒头，喝一碗鸡蛋汤。麦克不吃馒头，他吃一碗米饭，喝一杯啤酒。",
+                    q: "Theo đoạn văn trên, câu nào sau đây ĐÚNG?",
+                    options: [
+                        "张东学习英语和法语，麦克学习汉语。",
+                        "张东和麦克中午都吃馒头、喝啤酒。",
+                        "麦克觉得汉语发音很难，汉字不太难。",
+                        "张东是美国留学生，麦克是中国人。"
+                    ],
+                    answer: "张东学习英语和法语，麦克学习汉语。",
+                    explain: "Trong đoạn văn: 张东 học tiếng Anh và tiếng Pháp (我学习英语和法语), còn 麦克 học tiếng Hán (麦克学习汉语)."
+                },
+                {
+                    id: "r2", lesson: 9, topic: "Đọc hiểu đoạn văn dài (Mua sắm & Ngân hàng B8-B9)",
+                    passage: "今天星期六，下午我不去学校，我去银行换钱。我带了三百美元，要换人民币。银行的营业员请我等一会儿，然后给我人民币，还请我数数。换钱以后，我去买水果。苹果六块钱一斤，橘子八块钱一斤。我买两斤苹果和两斤橘子。营业员说一共二十八块钱。我给他五十块钱，他找我二十二块钱。",
+                    q: "Người kể chuyện đã làm những việc gì vào chiều thứ Bảy?",
+                    options: [
+                        "Đi ngân hàng đổi 300 Đô la Mỹ sang Nhân dân tệ, sau đó mua 2 cân táo và 2 cân quýt.",
+                        "Đi thư viện đọc sách, sau đó đi bưu điện gửi thư cho bạn.",
+                        "Đi ngân hàng rút 50 tệ, sau đó mua 28 cân hoa quả.",
+                        "Đi trường học tiếng Hán rồi mới đi đổi tiền."
+                    ],
+                    answer: "Đi ngân hàng đổi 300 Đô la Mỹ sang Nhân dân tệ, sau đó mua 2 cân táo và 2 cân quýt.",
+                    explain: "Đoạn văn nêu rõ: chiều thứ 7 đi ngân hàng đổi 300 USD (三百美元) sang RMB (人民币), sau đó đi mua 2 cân táo (两斤苹果) và 2 cân quýt (两斤橘子)."
+                },
+                {
+                    id: "r3", lesson: 10, topic: "Đọc hiểu đoạn văn dài (Tìm người & Địa chỉ B10)",
+                    passage: "我叫李昌浩，我是韩国留学生。今天上午我去办公室找王老师，可是王老师不在办公室，他在家呢。办公室的老师告诉我，王老师住十八号楼一门六零一房间，他家的电话号码是六二九三一零七四。下午我给王老师打电话，王老师请我去他家喝茶。王老师和他的爸爸妈妈都很热情，认识他们我很高兴。",
+                    q: "Vì sao buổi sáng Lý Xương Hạo không gặp được thầy Vương ở văn phòng?",
+                    options: [
+                        "Vì thầy Vương không ở văn phòng mà đang ở nhà.",
+                        "Vì thầy Vương đi ngân hàng đổi tiền.",
+                        "Vì thầy Vương đi Bắc Kinh công tác.",
+                        "Vì Lý Xương Hạo không biết số phòng của văn phòng."
+                    ],
+                    answer: "Vì thầy Vương không ở văn phòng mà đang ở nhà.",
+                    explain: "Câu thứ hai trong đoạn văn: 王老师不在办公室，他在家呢 (Thầy Vương không có ở văn phòng, thầy ấy đang ở nhà)."
+                },
+                {
+                    id: "r4", lesson: 10, topic: "Đọc hiểu chi tiết thông tin liên lạc (B10)",
+                    passage: "我叫李昌浩，我是韩国留学生。今天上午我去办公室找王老师，可是王老师不在办公室，他在家呢。办公室的老师告诉我，王老师住十八号楼一门六零一房间，他家的电话号码是六二九三一零七四。下午我给王老师打电话，王老师请我去他家喝茶。",
+                    q: "Địa chỉ nhà và số điện thoại của thầy Vương là gì?",
+                    options: [
+                        "Phòng 601, cửa 1, tòa nhà số 18 • SĐT: 62931074",
+                        "Phòng 106, cửa 18, tòa nhà số 1 • SĐT: 62931047",
+                        "Phòng 610, cửa 1, tòa nhà số 18 • SĐT: 62391074",
+                        "Phòng 801, cửa 6, tòa nhà số 10 • SĐT: 62931074"
+                    ],
+                    answer: "Phòng 601, cửa 1, tòa nhà số 18 • SĐT: 62931074",
+                    explain: "十八号楼一门六零一房间 = Tòa nhà 18, cửa 1, phòng 601. 六二九三一零七四 = 62931074."
+                }
+            ],
+
+            listening: [
+                {
+                    id: "l1", lesson: 6, topic: "Nghe hiểu đoạn văn giới thiệu bản thân (B1 - B6)",
+                    audioScript: "你好！我叫玛丽，我是美国留学生。我爸爸是老师，我妈妈是银行营业员。我有一个哥哥和一个妹妹，哥哥学习汉语，妹妹学习日语。我们都去北京，认识中国朋友我们都很高兴。",
+                    q: "Nghe đoạn văn và chọn đáp án đúng về gia đình của Mary (玛丽):",
+                    options: [
+                        "Bố là giáo viên, mẹ là nhân viên ngân hàng, anh trai học tiếng Hán.",
+                        "Bố là nhân viên ngân hàng, mẹ là giáo viên, em gái học tiếng Hán.",
+                        "Mary là lưu học sinh người Anh, có một chị gái và một em trai.",
+                        "Cả nhà Mary đều học tiếng Nhật ở Bắc Kinh."
+                    ],
+                    answer: "Bố là giáo viên, mẹ là nhân viên ngân hàng, anh trai học tiếng Hán.",
+                    explain: "Nội dung bài nghe: 我爸爸是老师，我妈妈是银行营业员。我有一个哥哥和一个妹妹，哥哥学习汉语，妹妹学习日语。"
+                },
+                {
+                    id: "l2", lesson: 8, topic: "Nghe hiểu hội thoại mua bán & tính tiền (B7 - B8)",
+                    audioScript: "今天中午我去食堂买饭。包子一块钱一个，馒头五毛钱一个，鸡蛋汤两块钱一碗。我买了三个包子、两个馒头和一碗鸡蛋汤。我给食堂营业员十块钱，他找我四块钱。",
+                    q: "Nghe đoạn văn và cho biết tổng số tiền bữa trưa hết bao nhiêu tệ?",
+                    options: [
+                        "6 tệ (六块钱)",
+                        "4 tệ (四块钱)",
+                        "10 tệ (十块钱)",
+                        "5 tệ 5 hào (五块五)"
+                    ],
+                    answer: "6 tệ (六块钱)",
+                    explain: "3 bánh bao (3 × 1 = 3 tệ) + 2 màn thầu (2 × 0,5 = 1 tệ) + 1 bát canh trứng (2 tệ) = 6 tệ. Đưa 10 tệ trả lại 4 tệ."
+                },
+                {
+                    id: "l3", lesson: 10, topic: "Nghe hiểu lịch trình trong ngày (B3 - B10)",
+                    audioScript: "明天是星期四。上午我去学校学习汉语，中午我在食堂吃米饭。下午我不回宿舍，我去邮局寄信，然后去银行换人民币。晚上我在家给妈妈打电话。",
+                    q: "Buổi chiều thứ Năm nhân vật trong bài nghe sẽ đi đâu?",
+                    options: [
+                        "Đi bưu điện gửi thư, sau đó đi ngân hàng đổi Nhân dân tệ.",
+                        "Về ký túc xá ngủ, sau đó đi nhà ăn ăn cơm.",
+                        "Đi thư viện đọc tạp chí tiếng Anh.",
+                        "Đến văn phòng tìm thầy Vương."
+                    ],
+                    answer: "Đi bưu điện gửi thư, sau đó đi ngân hàng đổi Nhân dân tệ.",
+                    explain: "Nội dung bài nghe: 下午我不回宿舍，我去邮局寄信，然后去银行换人民币。"
+                }
+            ]
+        };
+
+        // =========================================================================
+        // TRẠNG THÁI ỨNG DỤNG & CHỨC NĂNG PHÁT ÂM THANH TIẾNG TRUNG (TTS)
+        // =========================================================================
+
+        let currentLesson = 'all';
+        let currentExerciseMode = 'fill';
+        let userAnswers = {};
+        let orderSelections = {};
+        let speechRate = 0.9; // Tốc độ đọc mặc định vừa phải cho người học
+
+        // Hàm phát âm tiếng Trung chuẩn bằng Web Speech API
+        function speakChinese(text, rateOverride = null) {
+            if (!('speechSynthesis' in window)) {
+                return;
+            }
+            window.speechSynthesis.cancel();
+            // Lọc bỏ các ký tự ghi chú tiếng Việt trong ngoặc nếu có
+            const cleanText = text.replace(/\(.*?\)/g, '').replace(/---/g, '').trim();
+            if (!cleanText) return;
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'zh-CN';
+            utterance.rate = rateOverride || speechRate;
+            utterance.pitch = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            const zhVoice = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh'));
+            if (zhVoice) {
+                utterance.voice = zhVoice;
+            }
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function setSpeechRate(rate) {
+            speechRate = rate;
+        }
+
+        // Khởi tạo trang
+        window.onload = function() {
+            renderGrammar();
+            renderTexts();
+            renderVocab();
+            renderExercises();
+        };
+
+        // Xử lý thay đổi bộ lọc bài học
+        function handleFilterChange() {
+            currentLesson = document.getElementById('lessonFilter').value;
+            renderGrammar();
+            renderTexts();
+            renderVocab();
+            renderExercises(false);
+        }
+
+        // Chuyển tab trên Mobile
+        function switchMobileTab(tab) {
+            const cols = {
+                grammar: document.getElementById('col-grammar'),
+                vocab: document.getElementById('col-vocab'),
+                practice: document.getElementById('col-practice')
+            };
+            const tabs = {
+                grammar: document.getElementById('mob-tab-grammar'),
+                vocab: document.getElementById('mob-tab-vocab'),
+                practice: document.getElementById('mob-tab-practice')
+            };
+
+            Object.keys(cols).forEach(k => {
+                if (k === tab) {
+                    cols[k].classList.remove('hidden');
+                    cols[k].classList.add('flex');
+                    tabs[k].classList.add('tab-active');
+                } else {
+                    cols[k].classList.add('hidden');
+                    cols[k].classList.remove('flex');
+                    tabs[k].classList.remove('tab-active');
+                }
+            });
+        }
+
+        // Chuyển đổi giữa Ngữ pháp và Bài khóa ở cột trái
+        function toggleLeftSubTab(sub) {
+            const grammarDiv = document.getElementById('grammar-content');
+            const textsDiv = document.getElementById('texts-content');
+            const btnGrammar = document.getElementById('btn-sub-grammar');
+            const btnTexts = document.getElementById('btn-sub-texts');
+
+            if (sub === 'grammar') {
+                grammarDiv.classList.remove('hidden');
+                textsDiv.classList.add('hidden');
+                btnGrammar.className = "px-2.5 py-1 rounded-md bg-white text-amber-900 font-semibold shadow-sm";
+                btnTexts.className = "px-2.5 py-1 rounded-md text-amber-800 hover:bg-white/50";
+            } else {
+                grammarDiv.classList.add('hidden');
+                textsDiv.classList.remove('hidden');
+                btnTexts.className = "px-2.5 py-1 rounded-md bg-white text-amber-900 font-semibold shadow-sm";
+                btnGrammar.className = "px-2.5 py-1 rounded-md text-amber-800 hover:bg-white/50";
+            }
+        }
+
+        // Render Ngữ pháp
+        function renderGrammar() {
+            const container = document.getElementById('grammar-content');
+            const filtered = currentLesson === 'all'
+                ? grammarData
+                : grammarData.filter(g => g.lesson == currentLesson);
+
+            container.innerHTML = filtered.map(g => `
+                <div class="border border-amber-200/80 rounded-xl overflow-hidden bg-amber-50/20">
+                    <div class="bg-amber-100/70 px-3.5 py-2 font-bold text-amber-950 text-sm">
+                        ${g.title}
+                    </div>
+                    <div class="p-3.5 space-y-3 bg-white">
+                        ${g.points.map(p => `
+                            <div class="border-b border-slate-100 pb-2.5 last:border-0 last:pb-0">
+                                <h4 class="text-xs font-bold text-red-700 mb-1">${p.name}</h4>
+                                <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed mb-2">${p.rule}</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${p.examples.map(ex => `
+                                        <button onclick="speakChinese('${ex.replace(/'/g, "\\'")}')" title="Bấm để nghe" class="hanzi text-xs bg-slate-50 hover:bg-amber-50 text-slate-800 border border-slate-200 px-2 py-1 rounded transition text-left">
+                                            🔊 ${ex}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Bài khóa (100% Tiếng Trung + Nút phát âm thanh)
+        function renderTexts() {
+            const container = document.getElementById('texts-content');
+            const filtered = currentLesson === 'all' 
+                ? textData 
+                : textData.filter(t => t.lesson == currentLesson);
+
+            container.innerHTML = filtered.map(item => {
+                const fullDialogue = item.lines
+                    .filter(l => l.speaker !== '---')
+                    .map(l => l.text)
+                    .join(' ');
+
+                return `
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="bg-slate-100 px-3.5 py-2 font-bold text-slate-800 text-sm hanzi flex justify-between items-center">
+                        <span>${item.title}</span>
+                        <button onclick="speakChinese('${fullDialogue.replace(/'/g, "\\'")}')" title="Nghe toàn bộ bài khóa" class="flex items-center gap-1 text-xs font-sans font-semibold bg-white px-2.5 py-1 rounded-lg border border-slate-300 text-red-700 hover:bg-red-50 transition shadow-2xs">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/></svg>
+                            Nghe bài
+                        </button>
+                    </div>
+                    <div class="p-3.5 space-y-2.5 bg-white">
+                        ${item.lines.map(line => {
+                            if (line.speaker === '---') {
+                                return `<hr class="my-2 border-dashed border-slate-300">`;
+                            }
+                            return `
+                                <div class="flex items-center justify-between gap-2 border-b border-slate-50 pb-2 last:border-0">
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="font-bold text-xs text-red-700 hanzi min-w-[38px]">${line.speaker}:</span>
+                                        <span class="hanzi text-base font-medium text-slate-900 tracking-wide">${line.text}</span>
+                                    </div>
+                                    <button onclick="speakChinese('${line.text.replace(/'/g, "\\'")}')" title="Nghe câu này" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-full transition shrink-0">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // Render Từ vựng (Kèm nút phát âm thanh cho từng từ & câu ví dụ)
+        function renderVocab() {
+            const container = document.getElementById('vocab-list');
+            const search = document.getElementById('vocabSearch').value.toLowerCase().trim();
+            const typeFilter = document.getElementById('vocabTypeFilter').value;
+
+            const filtered = vocabData.filter(v => {
+                const matchLesson = currentLesson === 'all' || v.l == currentLesson;
+                const matchType = typeFilter === 'all' || v.type === typeFilter;
+                const matchSearch = v.w.toLowerCase().includes(search) || v.m.toLowerCase().includes(search) || v.ex.toLowerCase().includes(search);
+                return matchLesson && matchType && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-400 text-sm py-10">Không tìm thấy từ vựng phù hợp.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(v => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200/90 hover:border-emerald-400 transition shadow-2xs">
+                    <div class="flex justify-between items-start gap-2 mb-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="hanzi text-xl font-bold text-slate-900">${v.w}</span>
+                            <button onclick="speakChinese('${v.w.replace(/'/g, "\\'")}')" title="Phát âm từ vựng" class="p-1.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+                            </button>
+                            <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${v.pos}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${v.type === 'ext' 
+                                ? '<span class="text-[10px] font-semibold bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">Mở rộng</span>' 
+                                : '<span class="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Bài ' + v.l + '</span>'}
+                        </div>
+                    </div>
+                    <p class="text-xs font-semibold text-emerald-800 mb-2">${v.m}</p>
+                    <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 px-2.5 py-1.5 rounded text-slate-700 hanzi border border-slate-100">
+                        <div>
+                            <span class="font-sans text-[10px] uppercase font-bold text-slate-400 mr-1">VD:</span>${v.ex}
+                        </div>
+                        <button onclick="speakChinese('${v.ex.replace(/'/g, "\\'")}')" title="Nghe câu ví dụ" class="p-1 text-slate-400 hover:text-emerald-600 transition shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Chọn chế độ bài tập
+        function selectExerciseMode(mode) {
+            currentExerciseMode = mode;
+            const modes = ['fill', 'order', 'judge', 'dialogue', 'reading', 'listening', 'comprehensive'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`ex-tab-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = m === 'comprehensive' 
+                        ? "col-span-3 mt-0.5 py-1.5 px-2 rounded bg-amber-600 text-white font-bold text-center shadow-sm"
+                        : "py-1.5 px-2 rounded bg-indigo-600 text-white font-semibold text-center shadow-sm";
+                } else {
+                    btn.className = m === 'comprehensive'
+                        ? "col-span-3 mt-0.5 py-1.5 px-2 rounded bg-amber-500 text-white font-bold text-center hover:bg-amber-600 transition"
+                        : "py-1.5 px-2 rounded bg-white text-indigo-800 border border-indigo-200 font-medium text-center hover:bg-indigo-100 transition";
+                }
+            });
+            renderExercises();
+        }
+
+        // Lấy danh sách câu hỏi hiện tại
+        function getActiveQuestions() {
+            let list = [];
+            if (currentExerciseMode === 'comprehensive') {
+                list = [
+                    ...exercisesDB.fill.map(q => ({ ...q, qType: 'fill' })),
+                    ...exercisesDB.order.map(q => ({ ...q, qType: 'order' })),
+                    ...exercisesDB.judge.map(q => ({ ...q, qType: 'judge' })),
+                    ...exercisesDB.dialogue.map(q => ({ ...q, qType: 'dialogue' })),
+                    ...exercisesDB.reading.map(q => ({ ...q, qType: 'reading' })),
+                    ...exercisesDB.listening.map(q => ({ ...q, qType: 'listening' }))
+                ];
+            } else {
+                list = exercisesDB[currentExerciseMode].map(q => ({ ...q, qType: currentExerciseMode }));
+            }
+
+            if (currentLesson !== 'all') {
+                const filteredByLesson = list.filter(q => q.lesson == currentLesson);
+                return filteredByLesson.length > 0 ? filteredByLesson : list;
+            }
+            return list;
+        }
+
+        // Render khu vực bài tập
+        function renderExercises(showFeedback = false) {
+            const container = document.getElementById('exercise-container');
+            const questions = getActiveQuestions();
+
+            container.innerHTML = questions.map((item, idx) => {
+                const uAns = userAnswers[item.id];
+                let bodyHtml = '';
+
+                if (item.qType === 'fill' || item.qType === 'dialogue' || item.qType === 'translate') {
+                    const text = item.q || item.prompt;
+                    bodyHtml = `
+                        <p class="hanzi text-base font-medium text-slate-900 mb-3 leading-relaxed">${text}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${item.options.map(opt => {
+                                const isSelected = uAns === opt;
+                                let btnStyle = isSelected 
+                                    ? "bg-indigo-600 text-white border-indigo-600 font-semibold" 
+                                    : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-indigo-50";
+                                
+                                if (showFeedback) {
+                                    if (opt === item.answer) {
+                                        btnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                    } else if (isSelected && opt !== item.answer) {
+                                        btnStyle = "bg-red-600 text-white border-red-600 line-through";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="selectOption('${item.id}', '${opt}')" ${showFeedback ? 'disabled' : ''} 
+                                        class="hanzi text-sm text-left px-3 py-2 rounded-lg border transition ${btnStyle}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else if (item.qType === 'reading') {
+                    bodyHtml = `
+                        <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200/80 hanzi text-base text-slate-900 leading-loose tracking-wide mb-3">
+                            ${item.passage}
+                        </div>
+                        <p class="text-sm font-bold text-slate-800 mb-2.5">${item.q}</p>
+                        <div class="space-y-2">
+                            ${item.options.map(opt => {
+                                const isSelected = uAns === opt;
+                                let btnStyle = isSelected 
+                                    ? "bg-indigo-600 text-white border-indigo-600 font-semibold" 
+                                    : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-indigo-50";
+                                
+                                if (showFeedback) {
+                                    if (opt === item.answer) {
+                                        btnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                    } else if (isSelected && opt !== item.answer) {
+                                        btnStyle = "bg-red-600 text-white border-red-600 line-through";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="selectOption('${item.id}', '${opt}')" ${showFeedback ? 'disabled' : ''} 
+                                        class="hanzi w-full text-sm text-left px-3.5 py-2.5 rounded-lg border transition ${btnStyle}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else if (item.qType === 'listening') {
+                    bodyHtml = `
+                        <div class="p-3 bg-indigo-50/80 rounded-xl border border-indigo-200 mb-3 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakChinese('${item.audioScript.replace(/'/g, "\\'")}', 0.85)" class="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-xs transition">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z"/></svg>
+                                    Nghe đoạn văn
+                                </button>
+                                <button onclick="speakChinese('${item.audioScript.replace(/'/g, "\\'")}', 0.65)" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-indigo-800 border border-indigo-200 text-xs font-semibold rounded-lg transition">
+                                    Nghe chậm
+                                </button>
+                                <button onclick="stopSpeech()" class="px-2.5 py-1.5 bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs font-semibold rounded-lg transition">
+                                    Dừng
+                                </button>
+                            </div>
+                        </div>
+                        ${showFeedback ? `
+                            <div class="p-3 mb-3 rounded-lg bg-slate-100 border border-slate-200 hanzi text-sm text-slate-800 leading-relaxed">
+                                <span class="font-sans text-[11px] font-bold text-slate-500 uppercase block mb-1">Nội dung bài nghe:</span>
+                                ${item.audioScript}
+                            </div>
+                        ` : ''}
+                        <p class="text-sm font-bold text-slate-800 mb-2.5">${item.q}</p>
+                        <div class="space-y-2">
+                            ${item.options.map(opt => {
+                                const isSelected = uAns === opt;
+                                let btnStyle = isSelected 
+                                    ? "bg-indigo-600 text-white border-indigo-600 font-semibold" 
+                                    : "bg-slate-50 text-slate-800 border-slate-200 hover:bg-indigo-50";
+                                
+                                if (showFeedback) {
+                                    if (opt === item.answer) {
+                                        btnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                    } else if (isSelected && opt !== item.answer) {
+                                        btnStyle = "bg-red-600 text-white border-red-600 line-through";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="selectOption('${item.id}', '${opt}')" ${showFeedback ? 'disabled' : ''} 
+                                        class="hanzi w-full text-sm text-left px-3.5 py-2.5 rounded-lg border transition ${btnStyle}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else if (item.qType === 'judge') {
+                    bodyHtml = `
+                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 hanzi text-base font-medium text-slate-900 mb-3">
+                            ${item.sentence}
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            ${[true, false].map(val => {
+                                const label = val ? "✓ ĐÚNG (正确)" : "✗ SAI (错误)";
+                                const isSelected = uAns === val;
+                                let btnStyle = isSelected
+                                    ? "bg-indigo-600 text-white border-indigo-600 font-bold"
+                                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+
+                                if (showFeedback) {
+                                    if (val === item.isCorrect) {
+                                        btnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                    } else if (isSelected && val !== item.isCorrect) {
+                                        btnStyle = "bg-red-600 text-white border-red-600";
+                                    }
+                                }
+
+                                return `
+                                    <button onclick="selectOption('${item.id}', ${val})" ${showFeedback ? 'disabled' : ''}
+                                        class="py-2 px-3 rounded-lg border text-xs font-semibold transition ${btnStyle}">
+                                        ${label}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else if (item.qType === 'order') {
+                    const selectedWords = orderSelections[item.id] || [];
+                    const builtSentence = selectedWords.map(t => t.split('__')[0]).join('');
+                    
+                    bodyHtml = `
+                        <!-- Khung câu đã ghép -->
+                        <div class="min-h-[44px] p-2.5 mb-2.5 rounded-lg border-2 border-dashed border-indigo-300 bg-indigo-50/40 flex flex-wrap items-center justify-between gap-2">
+                            <span class="hanzi text-base font-bold text-indigo-950 tracking-wider">${builtSentence}</span>
+                            ${!showFeedback && selectedWords.length > 0 ? `
+                                <button onclick="clearOrder('${item.id}')" class="text-[11px] text-red-600 hover:underline font-semibold">Xóa ghép lại</button>
+                            ` : ''}
+                        </div>
+
+                        <!-- Các thẻ từ xáo trộn -->
+                        <div class="flex flex-wrap gap-2">
+                            ${item.words.map((w, wIdx) => {
+                                const isUsed = selectedWords.includes(`${w}__${wIdx}`);
+                                return `
+                                    <button onclick="pickOrderWord('${item.id}', '${w}', ${wIdx})" 
+                                        ${isUsed || showFeedback ? 'disabled' : ''}
+                                        class="hanzi text-sm px-3 py-1.5 rounded-lg border font-medium transition ${
+                                            isUsed 
+                                            ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed' 
+                                            : 'bg-white text-slate-800 border-slate-300 hover:border-indigo-500 hover:bg-indigo-50 shadow-2xs'
+                                        }">
+                                        ${w}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+
+                // Phần giải thích chỉ hiện SAU KHI NỘP BÀI
+                let feedbackHtml = '';
+                if (showFeedback) {
+                    const isRight = checkSingleQuestion(item);
+                    const correctText = item.qType === 'judge' 
+                        ? (item.isCorrect ? "ĐÚNG" : "SAI") 
+                        : item.answer;
+
+                    feedbackHtml = `
+                        <div class="mt-3 p-3 rounded-lg text-xs ${isRight ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-red-50 border border-red-200 text-red-900'}">
+                            <div class="font-bold mb-1">
+                                ${isRight ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án chuẩn: <span class="hanzi text-sm">${correctText}</span>`}
+                            </div>
+                            <p class="leading-relaxed opacity-90">${item.explain}</p>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-indigo-700">Câu ${idx + 1} • Bài ${item.lesson}</span>
+                            <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${item.topic}</span>
+                        </div>
+                        ${bodyHtml}
+                        ${feedbackHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Xử lý chọn đáp án trắc nghiệm / đúng sai
+        function selectOption(qId, val) {
+            userAnswers[qId] = val;
+            renderExercises(false);
+        }
+
+        // Xử lý chọn từ sắp xếp câu
+        function pickOrderWord(qId, word, wIdx) {
+            if (!orderSelections[qId]) orderSelections[qId] = [];
+            orderSelections[qId].push(`${word}__${wIdx}`);
+            userAnswers[qId] = orderSelections[qId].map(token => token.split('__')[0]).join('');
+            renderExercises(false);
+        }
+
+        function clearOrder(qId) {
+            orderSelections[qId] = [];
+            delete userAnswers[qId];
+            renderExercises(false);
+        }
+
+        // Kiểm tra từng câu
+        function checkSingleQuestion(item) {
+            const uAns = userAnswers[item.id];
+            if (item.qType === 'judge') {
+                return uAns === item.isCorrect;
+            }
+            return uAns === item.answer;
+        }
+
+        // Làm lại bài tập hiện tại
+        function resetCurrentExercises() {
+            const questions = getActiveQuestions();
+            questions.forEach(q => {
+                delete userAnswers[q.id];
+                delete orderSelections[q.id];
+            });
+            renderExercises(false);
+        }
+
+        // Chấm điểm và mở Báo cáo đánh giá năng lực chi tiết
+        function gradeExercises() {
+            const questions = getActiveQuestions();
+            let correctCount = 0;
+            let answeredCount = 0;
+            let weakTopics = [];
+            let strongTopics = [];
+
+            questions.forEach(q => {
+                const uAns = userAnswers[q.id];
+                if (uAns !== undefined && uAns !== '') answeredCount++;
+                
+                if (checkSingleQuestion(q)) {
+                    correctCount++;
+                    if (!strongTopics.includes(q.topic)) strongTopics.push(q.topic);
+                } else {
+                    if (!weakTopics.includes(q.topic)) weakTopics.push(q.topic);
+                }
+            });
+
+            const total = questions.length;
+            const percent = Math.round((correctCount / total) * 100);
+
+            // Hiển thị đáp án chi tiết ngay dưới từng câu hỏi
+            renderExercises(true);
+
+            // Xếp loại năng lực & Tạo đoạn văn nhận xét chuyên sâu
+            let rank = "";
+            let rankColor = "";
+            let evaluationParagraph = "";
+
+            if (percent >= 85) {
+                rank = "XUẤT SẮC — LÀM CHỦ MẶT CHỮ HÁN & VẬN DỤNG LINH HOẠT";
+                rankColor = "text-emerald-700 bg-emerald-50 border-emerald-200";
+                evaluationParagraph = `Bạn đã đạt kết quả rất ấn tượng (${correctCount}/${total} câu - ${percent}%) trong điều kiện bài kiểm tra 100% chữ Hán thuần túy và không có bất kỳ gợi ý nào. Điều này chứng minh bạn đã thoát khỏi sự phụ thuộc vào Pinyin, ghi nhớ mặt chữ Hán vững vàng từ Bài 1 đến Bài 10, đồng thời nắm chắc các quy luật ngữ pháp cốt lõi như trật tự định ngữ với 的, câu liên động, câu hỏi chính phản, cách dùng giới từ 在 và trợ từ ngữ khí 呢. Bạn hoàn toàn đủ tự tin để bước sang giai đoạn tiếp theo của Hán ngữ 1.`;
+            } else if (percent >= 65) {
+                rank = "KHÁ — HIỂU BÀI TỐT, CẦN CỦNG CỐ ĐỘ CHÍNH XÁC";
+                rankColor = "text-blue-700 bg-blue-50 border-blue-200";
+                evaluationParagraph = `Bạn đạt mức điểm khá (${correctCount}/${total} câu - ${percent}%). Trong môi trường không có Pinyin hỗ trợ, bạn vẫn nhận diện được phần lớn từ vựng trọng tâm và hiểu đúng ngữ cảnh giao tiếp của 10 bài đầu. Tuy nhiên, ở một số cấu trúc dễ nhầm lẫn như sự khác biệt giữa 二 và 两, vị trí của phó từ 也/都, hoặc cách đặt câu hỏi không dùng thừa 吗, bạn vẫn còn lúng túng. Bạn nên đọc lại các bài khóa ở cột bên trái và luyện lại các câu sai để đạt độ phản xạ tự nhiên hơn.`;
+            } else if (percent >= 40) {
+                rank = "TRUNG BÌNH — NHẬN DIỆN CHỮ HÁN CÒN CHẬM, CHƯA VỮNG NGỮ PHÁP";
+                rankColor = "text-amber-700 bg-amber-50 border-amber-200";
+                evaluationParagraph = `Kết quả hiện tại của bạn là ${correctCount}/${total} câu (${percent}%). Khi loại bỏ hoàn toàn Pinyin và gợi ý, việc đọc hiểu mặt chữ Hán và sắp xếp trật tự câu tiếng Trung đang gây ra khá nhiều trở ngại cho bạn. Bạn cần ôn tập kỹ lại kho từ vựng theo từng bài (đặc biệt là phân biệt các chữ Hán gần giống nhau như 买/卖, 哪/那, 问/间) và nắm chắc quy tắc đặt thành phần phụ trước thành phần chính trong tiếng Trung trước khi làm lại đề tổng hợp.`;
+            } else {
+                rank = "CẦN CỐ GẮNG NHIỀU — ĐANG PHỤ THUỘC VÀO PINYIN";
+                rankColor = "text-red-700 bg-red-50 border-red-200";
+                evaluationParagraph = `Bạn mới hoàn thành đúng ${correctCount}/${total} câu (${percent}%). Kết quả này cho thấy bạn đang gặp khó khăn lớn khi đọc chữ Hán không có phiên âm Pinyin đi kèm, hoặc chưa làm hết các câu hỏi trong bài. Đừng nản lòng! Hãy chuyển sang bộ lọc từng bài (bắt đầu từ Bài 1 - Bài 3), che phần nghĩa tiếng Việt trong cột Từ vựng để tự kiểm tra mặt chữ, đọc thuộc các đoạn hội thoại ngắn ở cột Bài khóa rồi quay lại chinh phục từng dạng bài tập một.`;
+            }
+
+            const modalBody = document.getElementById('resultModalBody');
+            modalBody.innerHTML = `
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500">Số câu đúng</div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1">${correctCount} / ${total}</div>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500">Tỷ lệ chính xác</div>
+                        <div class="text-2xl font-bold text-red-600 mt-1">${percent}%</div>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500">Đã hoàn thành</div>
+                        <div class="text-2xl font-bold text-indigo-600 mt-1">${answeredCount} / ${total}</div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl border ${rankColor}">
+                    <div class="text-xs font-bold uppercase tracking-wider mb-1">Xếp loại đánh giá</div>
+                    <div class="text-base font-bold mb-2">${rank}</div>
+                    <p class="text-sm leading-relaxed text-slate-800 bg-white/80 p-3 rounded-lg border border-black/5">
+                        ${evaluationParagraph}
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h4 class="font-bold text-emerald-900 mb-1.5">✓ Kiến thức đã nắm vững:</h4>
+                        ${strongTopics.length > 0 
+                            ? `<ul class="list-disc pl-4 space-y-1 text-emerald-800">${strongTopics.map(t => `<li>${t}</li>`).join('')}</ul>`
+                            : `<p class="text-slate-500 italic">Chưa ghi nhận mảng kiến thức hoàn thiện.</p>`}
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200">
+                        <h4 class="font-bold text-red-900 mb-1.5">⚠ Chuyên đề cần ôn tập lại:</h4>
+                        ${weakTopics.length > 0 
+                            ? `<ul class="list-disc pl-4 space-y-1 text-red-800">${weakTopics.map(t => `<li>${t}</li>`).join('')}</ul>`
+                            : `<p class="text-emerald-700 font-semibold">Tuyệt vời! Bạn không mắc lỗi sai nào.</p>`}
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
